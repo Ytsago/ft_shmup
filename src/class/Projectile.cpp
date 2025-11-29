@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 11:08:44 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 14:51:42 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/29 15:17:15 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,9 +40,8 @@ void	BasicProjectile::update(Game& game)
 	(void) game;
 }
 
-void	BasicProjectile::render(WINDOW* screen)
-{
-	mvwprintw(screen, y, x, "%s", display.c_str());
+void	BasicProjectile::render(WINDOW* screen) {
+	mvwaddstr(screen, this->y, this->x, "-");
 }
 
 void	BasicProjectile::shoot(Game& game) {

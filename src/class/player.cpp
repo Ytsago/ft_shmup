@@ -13,7 +13,10 @@ void	Player::render(WINDOW *screen)
 }
 
 void	Player::shoot(Game& game) {
-	game.newEntity(new BasicProjectile(this->x, this->y, RIGHT));
+	BasicProjectile*	bullet;
+
+	bullet = new BasicProjectile(this->x + 1, this->y, RIGHT);
+	game.newEntity(bullet);
 }
 
 void	Player::update(Game& game) {

@@ -32,6 +32,7 @@ class Game {
 		int _startX;
 		int _startY;
 		std::vector<Entity*>	_entities;	
+		std::vector<Entity*>	_bullet;	
 		WINDOW*	_screen;
 		Player	*player;
 };

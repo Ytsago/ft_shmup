@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 11:03:09 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 14:46:38 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/29 15:34:08 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ public:
 	virtual void	render(WINDOW *screen);
 	virtual void	update(Game& game);
 	virtual void	shoot(Game& game) {(void) game;};
-
+	~Projectile() {};
 };
 
 class BasicProjectile: public Projectile {
@@ -43,6 +43,7 @@ class BasicProjectile: public Projectile {
 	void	render(WINDOW* screen);
 	void	shoot(Game& game);
 	BasicProjectile(int x, int y, Direction dir);
+	~BasicProjectile() {};
 };
 
 #endif

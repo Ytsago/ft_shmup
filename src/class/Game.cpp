@@ -33,6 +33,13 @@ Game::~Game() {
 	nocbreak();
 	echo();
 	endwin();
+	std::vector<Entity*>::iterator it;
+	for (it = this->_entities.begin(); it != this->_entities.end(); it++) {
+		delete *it;
+	}
+	for (it = this->_bullet.begin(); it != this->_bullet.end(); it++) {
+		delete *it;
+	}
 }
 
 void	Game::launch() {
@@ -40,17 +47,22 @@ void	Game::launch() {
 		this->player->setIntput(input);
 		this->worldUpdate();
 		this->worldRender();
+		napms(20);
 	}
 }
 
 void	Game::newEntity(Entity* element) {
-	this->_entities.push_back(element);
+	this->_bullet.push_back(element);
 }
 void	Game::worldRender() {
 	werase(this->_screen);
 	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
 	std::vector<Entity*>::iterator it; 
 	for (it = this->_entities.begin(); it != this->_entities.end(); it++) {
+		Entity* curr = *it;
+		curr->render(this->_screen);
+	}
+	for (it = this->_bullet.begin(); it != this->_bullet.end(); it++) {
 		Entity* curr = *it;
 		curr->render(this->_screen);
 	}
@@ -62,8 +74,12 @@ void	Game::worldUpdate() {
 	Entity*	curr;
 
 	for (it = this->_entities.begin(); it != this->_entities.end(); it++) {
-		if (it == this->_entities.end())
+		if (it == this->_entities.end() || !*it)
 			break;
+		curr = *it;
+		curr->update(*this);
+	}
+	for (it = this->_bullet.begin(); it != this->_bullet.end(); it++) {
 		curr = *it;
 		curr->update(*this);
 	}
