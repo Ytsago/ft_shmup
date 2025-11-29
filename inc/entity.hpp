@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:23:28 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 10:39:22 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/29 10:58:21 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,13 @@ private:
 	int		x;
 	int		y;
 	string	display;
+	int		nb_lives;
 
 public:
+	Entity(int x, int y, int nb_lives, string display);
 	Entity(int x, int y, string display);
 	Entity(int x, int y);
+	Entity();
 	virtual	void	move(int x, int y);
 };
 
