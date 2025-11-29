@@ -1,0 +1,36 @@
+# Suppress known ncurses memory leaks
+
+{
+   ncurses_leak_1
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   fun:calloc
+   fun:_nc_alloc_screen_sp
+   fun:new_prescr
+   fun:initscr
+}
+
+{
+   ncurses_leak_2
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   fun:malloc
+   fun:_nc_init_entry
+   fun:_nc_read_entry
+   fun:setupterm
+}
+
+{
+   ncurses_leak_3
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   obj:/usr/lib*/libncursesw.so.*
+}
+
+{
+   ncurses_global_storage
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   obj:/usr/lib*/libtinfo.so.*
+}

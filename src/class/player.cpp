@@ -16,7 +16,7 @@ void	Player::shoot(Game& game) {
 	BasicProjectile*	bullet;
 
 	bullet = new BasicProjectile(this->x + 1, this->y, RIGHT);
-	game.newEntity(bullet);
+	game.newEntity(bullet, game.getBullets());
 }
 
 void	Player::update(Game& game) {

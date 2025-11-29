@@ -19,12 +19,13 @@ class Game {
 	};
 
 		void	launch();
-		void	newEntity(Entity* element);
+		void	newEntity(Entity* element, std::vector<Entity*> cat);
 		void	removeEntity(Entity* old);
 		void	worldRender();
 		void	worldUpdate();
 		Player	*getPlayer();
 		std::vector<Entity*>	getEntities();
+		std::vector<Entity*>	getBullets();
 
 	private:
 		int _nLine;

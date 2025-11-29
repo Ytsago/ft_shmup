@@ -32,6 +32,7 @@ void	Game::init() {
 Game::~Game() {
 	nocbreak();
 	echo();
+	delwin(this->_screen);
 	endwin();
 	std::vector<Entity*>::iterator it;
 	for (it = this->_entities.begin(); it != this->_entities.end(); it++) {
@@ -51,9 +52,15 @@ void	Game::launch() {
 	}
 }
 
-void	Game::newEntity(Entity* element) {
-	this->_bullet.push_back(element);
+void	Game::newEntity(Entity* element, std::vector<Entity*> cat) {
+	cat.push_back(element);
 }
+
+std::vector<Entity*>	Game::getBullets() {
+	return this->_bullet;
+}
+
+
 void	Game::worldRender() {
 	werase(this->_screen);
 	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
