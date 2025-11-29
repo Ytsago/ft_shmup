@@ -25,12 +25,12 @@ int    delta_time(struct timeval *time, int threshold)
 
 Game::Game(int nLines, int nCols, int startX, int startY) : _nLine(nLines), _nCols(nCols), _startX(startX), _startY(startY), _screen(NULL) {
 	player = new Player(2, 2, 1, "@");
-	this->_entities.push_back(player);
+	this->_allEntities.push_back(player);
 };
 
 Game::Game() : _screen(NULL) {
 	player = new Player(10, 5, 1, "@");
-	this->_entities.push_back(player);
+	this->_allEntities.push_back(player);
 }
 
 void	Game::init() {
@@ -53,12 +53,9 @@ Game::~Game() {
 	echo();
 	delwin(this->_screen);
 	endwin();
-	std::vector<Entity*>::iterator it;
-	for (it = this->_entities.begin(); it != this->_entities.end(); it++) {
-		delete *it;
-	}
-	for (it = this->_bullet.begin(); it != this->_bullet.end(); it++) {
-		delete *it;
+	std::list<Entity*>::iterator lstIt;
+	for (lstIt = this->_allEntities.begin(); lstIt != this->_allEntities.end(); lstIt++) {
+		delete *lstIt;
 	}
 }
 
@@ -76,47 +73,31 @@ void	Game::launch() {
 	}
 }
 
-void	Game::newEntity(Entity* element, std::vector<Entity*> *cat) {
-	cat->push_back(element);
-}
-
-std::vector<Entity*>	*Game::getBullets() {
-	return &(this->_bullet);
-}
-
-std::vector<Entity*>	*Game::getEntities() {
-	return &(this->_entities);
+void	Game::newEntity(Entity* element) { 
+	this->_allEntities.push_back(element); 
 }
 
 void	Game::worldRender() {
+	std::list<Entity*>::iterator	lit;
+
 	werase(this->_screen);
 	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
-	std::vector<Entity*>::iterator it; 
-	for (it = this->_entities.begin(); it != this->_entities.end(); it++) {
-		Entity* curr = *it;
-		curr->render(this->_screen);
-	}
-	for (it = this->_bullet.begin(); it != this->_bullet.end(); it++) {
-		Entity* curr = *it;
+	for (lit = this->_allEntities.begin(); lit != this->_allEntities.end(); lit++) {
+		Entity* curr = *lit;
 		curr->render(this->_screen);
 	}
 	wrefresh(this->_screen);
 }
 
 void	Game::worldUpdate() {
-	std::vector<Entity*>::iterator it;
 	Entity*	curr;
+	std::list<Entity*>::iterator	lit;
 
-	for (it = this->_entities.begin(); it != this->_entities.end(); it++) {
-		if (it == this->_entities.end() || !*it)
-			break;
-		curr = *it;
+	for (lit = this->_allEntities.begin(); lit != this->_allEntities.end(); lit++) {
+		curr = *lit;
 		curr->update(*this);
 	}
-	for (it = this->_bullet.begin(); it != this->_bullet.end(); it++) {
-		curr = *it;
-		curr->update(*this);
-	}
+
 }
 
 WINDOW*	Game::getWin() const {
