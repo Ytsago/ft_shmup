@@ -1,4 +1,6 @@
 compile_commands.json
 .cache
 .Obj
+.Obj/*
 .compile_flags.txt
+ft_shmup
