@@ -23,6 +23,7 @@ class Game {
 		void	worldRender();
 		void	worldUpdate();
 		Player	*getPlayer();
+		std::vector<Entity*>	getEntities();
 
 	private:
 		int _nLine;

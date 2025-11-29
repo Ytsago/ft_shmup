@@ -24,3 +24,4 @@ void	Player::handle_input(int c, int nbLines, int nbCols)
 		x--;
 };
 
+void	Player::update(Game &game) {};
