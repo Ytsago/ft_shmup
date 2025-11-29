@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:23:28 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 10:58:21 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/29 11:34:28 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ using namespace std;
 
 class Entity
 {
-private:
+protected:
 	int		x;
 	int		y;
 	string	display;
@@ -29,7 +29,8 @@ public:
 	Entity(int x, int y, string display);
 	Entity(int x, int y);
 	Entity();
-	virtual	void	move(int x, int y);
+	virtual	void	move();
+	virtual	void	render();
 };
 
 #endif
