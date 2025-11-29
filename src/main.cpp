@@ -20,7 +20,7 @@ int main() {
 	Player	*player = game.getPlayer();
 	game.worldRender();
 	while ((input = getch()) != 'q') {
-		player->handle_input(input);
+		player->handle_input(input, NB_LINES, NB_COLS);
 		// game.worldUpdate();
 		game.worldRender();
 	}
