@@ -43,3 +43,4 @@ int	Player::handle_input()
 	return 0;
 };
 
+void	Player::update(Game &game) {};

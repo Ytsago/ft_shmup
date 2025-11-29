@@ -25,6 +25,10 @@ typedef enum
 
 class Projectile: public Entity
 {
+public:
+	Projectile(int x, int y);
+	void	render(WINDOW *screen);
+	void	update(Game& game);
 
 };
 
@@ -37,6 +41,7 @@ class BasicProjectile: public Projectile {
 	virtual void	update(Game& game);
 	virtual void	render(WINDOW* screen);
 	virtual void	shoot(Game& game);
+	BasicProjectile(int x, int y, Direction dir);
 };
 
 #endif

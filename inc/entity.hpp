@@ -13,6 +13,8 @@
 #ifndef ENTITY_H
 # define ENTITY_H
 
+class Game;
+
 #include <string>
 #include <ncurses.h>
 using namespace std;
@@ -32,9 +34,9 @@ public:
 	Entity(int x, int y, string display);
 	Entity(int x, int y);
 	Entity();
-	virtual void	shoot(Game& game) = 0;
-	virtual	void	update(Game& game) = 0;
 	virtual	void	render(WINDOW *screen) = 0;
+	virtual void	update(Game &game) = 0;
+	virtual	void	shoot(Game &game);
 };
 
 #endif

@@ -4,6 +4,7 @@ CFLAGS = -Wall -Wextra -Werror -MMD -MP
 CC = c++
 AR = ar
 ARFLAG = -rcs
+MODE ?= release
 
 # -----------PATHS-----------#
 
@@ -37,6 +38,10 @@ HEADER = $(addprefix $(INCDIR), $(INC))
 LIBS =	
 
 NAME = ft_shmup
+
+ifeq ($(MODE), noflags)
+	CFLAGS = -MMD -MP
+endif
 
 # -----------RULES-----------#
 

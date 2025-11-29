@@ -14,6 +14,15 @@
 #include "Projectile.hpp"
 #include "Game.hpp"
 
+Projectile::Projectile(int x, int y): Entity(x, y) {};
+BasicProjectile::BasicProjectile(int x, int y, Direction dir): Projectile(x, y)
+{
+	direction = dir;
+}
+
+void	Projectile::update(Game& game) {};
+void	Projectile::render(WINDOW *screen) {};
+
 void	BasicProjectile::update(Game& game)
 {
 	if (direction == RIGHT)
