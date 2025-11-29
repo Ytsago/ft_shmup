@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 11:08:44 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 15:17:15 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/29 17:15:27 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,9 +34,9 @@ void	BasicProjectile::update(Game& game)
 	else if (direction == LEFT)
 		this->x--;
 	else if (direction == UP)
-		this->x--;
+		this->y--;
 	else if (direction == DOWN)
-		this->x++;
+		this->y++;
 	(void) game;
 }
 
