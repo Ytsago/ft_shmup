@@ -67,6 +67,7 @@ void	Game::launch() {
 	struct timeval	time;
 	gettimeofday(&time, NULL);
 	this->newEntity(new BasicEnemy(95, 20, 1, "Y"));
+	this->newEntity(new OmniEnemy(95, 15, 1, "O"));
 	for (int input = 0; input != 'q' ; input = wgetch(this->_screen)) {
 		if (!delta_time(&time, 16676)) {
 			napms(1);

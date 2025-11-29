@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 13:41:18 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 15:30:16 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/29 17:18:20 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,16 @@ public:
 	void	update(Game &game);
 	void	shoot(Game &game);
 	~BasicEnemy() {};
+};
+
+class OmniEnemy: public Enemy
+{
+public:
+	OmniEnemy(int x, int y, int nb_lives, string display);
+	void	render(WINDOW *screen);
+	void	update(Game &game);
+	void	shoot(Game &game);
+	~OmniEnemy() {};
 };
 
 #endif
