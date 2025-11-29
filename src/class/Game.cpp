@@ -39,7 +39,7 @@ Game::Game() : _screen(NULL) {
 void	Game::init() {
 	if (!initscr())
 		throw Game::InitFailedException();
-	this->_screen = subwin(stdscr, _nLine, _nCols, 0, 0);
+	this->_screen = newwin( _nLine, _nCols, 0, 0);
 	if (!this->_screen)
 		throw Game::InitFailedException();
 	if (cbreak() == ERR
@@ -48,7 +48,7 @@ void	Game::init() {
 		|| nodelay(this->_screen, TRUE) == ERR
 		|| refresh() == ERR
 		|| wrefresh(this->_screen) == ERR
-		|| keypad(_screen, true))
+		|| keypad(this->_screen, true))
 		throw Game::InitFailedException();
 }
 
@@ -70,10 +70,10 @@ void	Game::launch() {
 	this->newEntity(new OmniEnemy(95, 15, 1, "O"));
 	for (int input = 0; input != 'q' ; input = wgetch(this->_screen)) {
 		if (!delta_time(&time, 16676)) {
-			napms(1);
+			usleep(1000000/60);
 			continue ;
 		}
-		if (g_sig == SIGWINCH) {
+		/*if (g_sig == SIGWINCH) {
 			endwin();
 			clear();
 			wrefresh(this->_screen);
@@ -83,7 +83,7 @@ void	Game::launch() {
 			mvwprintw(this->_screen, LINES / 2, COLS / 2 - 13 / 2, "Win to small");
 			wrefresh(this->_screen);
 			continue;
-		}
+		}*/
 		this->player->setIntput(input);
 		this->worldUpdate();
 		this->worldRender();
