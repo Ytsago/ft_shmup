@@ -25,14 +25,14 @@ void	BasicEnemy::render(WINDOW *screen)
 
 void	BasicEnemy::shoot(Game &game)
 {
-	game.newEntity(new BasicProjectile(this->x - 1, this->y, LEFT));
+	game.newEntity(new BasicProjectile(this->x - 1, this->y, LEFT), game.getBullets());
 }
 
 void	BasicEnemy::update(Game &game)
 {
-	int	choice = rand() % 5;
-	if (choice == 0)
-		shoot(game);
-	else
+	if (frame % 20 == 0)
 		x--;
+	else if (rand() % 20 == 19)
+		shoot(game);
+	frame++;
 }

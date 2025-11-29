@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:25:29 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 14:37:09 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/29 16:31:36 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ Entity::Entity(int x, int y, string display)
 	this->y = y;
 	this->display = display;
 	this->nb_lives = 1;
+	this->frame = 0;
 }
 
 Entity::Entity(int x, int y)
@@ -26,6 +27,7 @@ Entity::Entity(int x, int y)
 	this->y = y;
 	this->display = "NULL";
 	this->nb_lives = 1;
+	this->frame = 0;
 }
 
 Entity::Entity(int x, int y, int nb_lives, string display)
@@ -34,6 +36,7 @@ Entity::Entity(int x, int y, int nb_lives, string display)
 	this->y = y;
 	this->display = display;
 	this->nb_lives = nb_lives;
+	this->frame = 0;
 }
 
 Entity::Entity()
@@ -42,5 +45,5 @@ Entity::Entity()
 	this->y = 0;
 	this->display = "NULL";
 	this->nb_lives = 1;
+	this->frame = 0;
 }
-

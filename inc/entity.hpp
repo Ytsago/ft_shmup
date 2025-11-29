@@ -24,10 +24,11 @@ class Game;
 class Entity
 {
 protected:
-	int		x;
-	int		y;
-	string	display;
-	int		nb_lives;
+	int			x;
+	int			y;
+	string		display;
+	int			nb_lives;
+	unsigned	frame;
 
 public:
 	Entity(int x, int y, int nb_lives, string display);
