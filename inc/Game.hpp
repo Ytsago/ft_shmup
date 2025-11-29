@@ -5,6 +5,7 @@
 #include "player.hpp"
 #include <ncurses.h>
 #include <vector>
+#include "Projectile.hpp"
 
 class Game {
 	public:
@@ -18,8 +19,9 @@ class Game {
 			virtual const char* what() const throw();
 	};
 
-		void	newEntity();
-		void	removeEntity();
+		void	launch();
+		void	newEntity(Entity* element);
+		void	removeEntity(Entity* old);
 		void	worldRender();
 		void	worldUpdate();
 		Player	*getPlayer();

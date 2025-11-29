@@ -6,14 +6,15 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 11:08:44 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 11:37:03 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/29 14:25:09 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <ncurses.h>
 #include "Projectile.hpp"
+#include "Game.hpp"
 
-void	BasicProjectile::move()
+void	BasicProjectile::update(Game& game)
 {
 	if (direction == RIGHT)
 		x++;
@@ -23,9 +24,10 @@ void	BasicProjectile::move()
 		x--;
 	else if (direction == DOWN)
 		x++;
+	(void) game;
 }
 
-void	BasicProjectile::render()
+void	BasicProjectile::render(WINDOW* screen)
 {
-	mvprintw(y, x, "%s", display.c_str());
+	mvwprintw(screen, y, x, "%s", display.c_str());
 }

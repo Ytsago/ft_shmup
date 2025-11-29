@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 11:03:09 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 11:34:56 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/29 14:26:47 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,16 +25,18 @@ typedef enum
 
 class Projectile: public Entity
 {
+
 };
 
-class BasicProjectile: public Projectile
-{
-private:
-	Direction direction;
+class BasicProjectile: public Projectile {
+	private:
+		Direction direction;
 
-public:
-	void	move();
-	void	render();
+	public:
+
+	virtual void	update(Game& game);
+	virtual void	render(WINDOW* screen);
+	virtual void	shoot(Game& game);
 };
 
 #endif

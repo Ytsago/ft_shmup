@@ -16,13 +16,6 @@ int main() {
 		std::cout << e.what();
 		return 1;
 	}
-	int input;
-	Player	*player = game.getPlayer();
-	game.worldRender();
-	while ((input = getch()) != 'q') {
-		player->handle_input(input);
-		// game.worldUpdate();
-		game.worldRender();
-	}
+	game.launch();
 	return 0;
 }

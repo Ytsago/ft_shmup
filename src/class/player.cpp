@@ -1,26 +1,45 @@
 #include <ncurses.h>
 #include "player.hpp"
 #include "entity.hpp"
+#include "Game.hpp"
 
-Player::Player(int x, int y, int nb_lives, string display) : Entity(x, y, nb_lives, display) {}
-
+Player::Player(int x, int y, int nb_lives, string display) : Entity(x, y, nb_lives, display) {
+	this->input = 0;
+}
 
 void	Player::render(WINDOW *screen)
 {
 	mvwprintw(screen, y, x, "%s", display.c_str());
 }
 
-void	Player::move() {};
+void	shoot(Game& game) {
+	BasicProjectile*	bullet;
 
-void	Player::handle_input(int c, int nbLines, int nbCols)
+	bullet = new BasicProjectile();
+}
+
+void	Player::update(Game& game) {
+	if (this->handle_input()) {
+		this->shoot(game);	
+	}
+};
+
+void	Player::setIntput(int c) {
+	this->input = c;
+}
+
+int	Player::handle_input()
 {
-	if (c == 'w')
+	if (this->input == 'w')
 		y--;
-	else if (c == 's')
+	else if (this->input == 's')
 		y++;
-	else if (c == 'd')
+	else if (this->input == 'd')
 		x++;
-	else if (c == 'a')
+	else if (this->input == 'a')
 		x--;
+	else if (this->input == ' ')
+		return 1;
+	return 0;
 };
 

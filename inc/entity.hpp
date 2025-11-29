@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:23:28 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 13:25:22 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/29 14:24:19 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@
 #include <string>
 #include <ncurses.h>
 using namespace std;
+
+class Game;
 
 class Entity
 {
@@ -30,7 +32,8 @@ public:
 	Entity(int x, int y, string display);
 	Entity(int x, int y);
 	Entity();
-	virtual	void	move() = 0;
+	virtual void	shoot(Game& game) = 0;
+	virtual	void	update(Game& game) = 0;
 	virtual	void	render(WINDOW *screen) = 0;
 };
 

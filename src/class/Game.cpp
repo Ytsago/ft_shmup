@@ -23,7 +23,6 @@ void	Game::init() {
 		|| curs_set(FALSE) == ERR
 		|| noecho() == ERR 
 		|| nodelay(this->_screen, TRUE) == ERR
-		|| box(this->_screen, ACS_VLINE, ACS_HLINE) == ERR
 		|| refresh() == ERR
 		|| wrefresh(this->_screen) == ERR)
 		throw Game::InitFailedException();
@@ -35,6 +34,14 @@ Game::~Game() {
 	endwin();
 }
 
+void	Game::launch() {
+	for (int input = 0; input != 'q'; input = wgetch(this->_screen)) {
+		this->player->setIntput(input);
+		this->worldUpdate();
+		this->worldRender();
+	}
+}
+
 void	Game::worldRender() {
 	werase(this->_screen);
 	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
@@ -44,6 +51,16 @@ void	Game::worldRender() {
 		curr->render(this->_screen);
 	}
 	wrefresh(this->_screen);
+}
+
+void	Game::worldUpdate() {
+	std::vector<Entity*>::iterator it;
+	Entity*	curr;
+
+	for (it = this->_entities.begin(); it != this->_entities.end(); it++) {
+		curr = *it;
+		curr->update(*this);
+	}
 }
 
 WINDOW*	Game::getWin() const {
