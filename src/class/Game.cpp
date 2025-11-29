@@ -44,7 +44,8 @@ void	Game::init() {
 		|| noecho() == ERR 
 		|| nodelay(this->_screen, TRUE) == ERR
 		|| refresh() == ERR
-		|| wrefresh(this->_screen) == ERR)
+		|| wrefresh(this->_screen) == ERR
+		|| keypad(_screen, true))
 		throw Game::InitFailedException();
 }
 
@@ -62,7 +63,7 @@ Game::~Game() {
 void	Game::launch() {
 	struct timeval	time;
 	gettimeofday(&time, NULL);
-	this->newEntity(new BasicEnemy(95, 20, 1, "Y"), this->getEntities());
+	this->newEntity(new BasicEnemy(95, 20, 1, "Y"));
 	for (int input = 0; input != 'q' ; input = wgetch(this->_screen)) {
 		if (!delta_time(&time, 16676))
 			continue ;
@@ -111,4 +112,14 @@ const char* Game::InitFailedException::what() const throw() {
 Player	*Game::getPlayer()
 {
 	return (player);
+}
+
+int		Game::getNbCols()
+{
+	return (_nCols);
+}
+
+int		Game::getNbLines()
+{
+	return (_nLine);
 }

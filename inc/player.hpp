@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:34:06 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 17:01:31 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/29 16:53:57 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define PLAYER_HPP
 
 #include "entity.hpp"
-#include "Projectile.hpp"
 
 class Player: public Entity
 {
@@ -24,10 +23,10 @@ public:
 	virtual void	shoot(Game& game);
 	void	update(Game& game);
 	virtual void	render(WINDOW *screen);
-	int		handle_input();
-
+	int		handle_input(Game &game);
 	void	setIntput(int c);
 	~Player() {};
+
 private:
 	int	input;
 };
