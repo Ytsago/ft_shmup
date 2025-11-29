@@ -4,7 +4,6 @@
 #include "entity.hpp"
 #include "player.hpp"
 #include <ncurses.h>
-#include <vector>
 #include <list>
 
 class Game {
@@ -25,6 +24,8 @@ class Game {
 		void	worldRender();
 		void	worldUpdate();
 		Player	*getPlayer();
+		int		getNbCols();
+		int		getNbLines();
 
 	private:
 		int _nLine;

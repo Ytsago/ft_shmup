@@ -2,6 +2,7 @@
 #include "player.hpp"
 #include "entity.hpp"
 #include "Game.hpp"
+#include "Projectile.hpp"
 
 Player::Player(int x, int y, int nb_lives, string display) : Entity(x, y, nb_lives, display) {
 	this->input = 0;
@@ -20,7 +21,7 @@ void	Player::shoot(Game& game) {
 }
 
 void	Player::update(Game& game) {
-	if (this->handle_input()) {
+	if (this->handle_input(game)) {
 		this->shoot(game);	
 	}
 };
@@ -29,15 +30,15 @@ void	Player::setIntput(int c) {
 	this->input = c;
 }
 
-int	Player::handle_input()
+int	Player::handle_input(Game &game)
 {
-	if (this->input == 'w')
+	if (this->input == KEY_UP && y > 1)
 		y--;
-	else if (this->input == 's')
+	else if (this->input == KEY_DOWN && y < game.getNbLines() - 2)
 		y++;
-	else if (this->input == 'd')
+	else if (this->input == KEY_RIGHT && x < game.getNbCols() - 2)
 		x++;
-	else if (this->input == 'a')
+	else if (this->input == KEY_LEFT && x > 1)
 		x--;
 	else if (this->input == ' ')
 		return 1;

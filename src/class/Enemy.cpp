@@ -25,7 +25,7 @@ void	BasicEnemy::render(WINDOW *screen)
 
 void	BasicEnemy::shoot(Game &game)
 {
-	game.newEntity(new BasicProjectile(this->x - 1, this->y, LEFT), game.getBullets());
+	game.newEntity(new BasicProjectile(this->x - 1, this->y, LEFT));
 }
 
 void	BasicEnemy::update(Game &game)
