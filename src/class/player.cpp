@@ -5,10 +5,22 @@
 Player::Player(int x, int y, int nb_lives, string display) : Entity(x, y, nb_lives, display) {}
 
 
-void	Player::render()
+void	Player::render(WINDOW *screen)
 {
-	mvprintw(y, x, "%s", display.c_str());
+	mvwprintw(screen, y, x, "%s", display.c_str());
 }
 
 void	Player::move() {};
+
+void	Player::handle_input(int c, int nbLines, int nbCols)
+{
+	if (c == 'w')
+		y--;
+	else if (c == 's')
+		y++;
+	else if (c == 'd')
+		x++;
+	else if (c == 'a')
+		x--;
+};
 

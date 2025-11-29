@@ -4,19 +4,19 @@
 
 
 Game::Game(int nLines, int nCols, int startX, int startY) : _nLine(nLines), _nCols(nCols), _startX(startX), _startY(startY), _screen(NULL) {
-	Player* p1 = new Player(10, 5, 1, "@");
-	this->_entities.push_back(p1);
+	player = new Player(2, 2, 1, "@");
+	this->_entities.push_back(player);
 };
 
 Game::Game() : _screen(NULL) {
-	Player* p1 = new Player(10, 5, 1, "@");
-	this->_entities.push_back(p1);
+	player = new Player(10, 5, 1, "@");
+	this->_entities.push_back(player);
 }
 
-void	Game::init(int nLines, int nCols, int startX, int startY) {
+void	Game::init() {
 	if (!initscr())
 		throw Game::InitFailedException();
-	this->_screen = newwin(nLines, nCols, startY, startX);
+	this->_screen = newwin(_nLine, _nCols, _startY, _startX);
 	if (!this->_screen)
 		throw Game::InitFailedException();
 	if (cbreak() == ERR
@@ -36,10 +36,12 @@ Game::~Game() {
 }
 
 void	Game::worldRender() {
+	werase(this->_screen);
+	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
 	std::vector<Entity*>::iterator it; 
 	for (it = this->_entities.begin(); it != this->_entities.end(); it++) {
 		Entity* curr = *it;
-		curr->render();
+		curr->render(this->_screen);
 	}
 	wrefresh(this->_screen);
 }
@@ -50,4 +52,9 @@ WINDOW*	Game::getWin() const {
 
 const char* Game::InitFailedException::what() const throw() {
 	return "Error during initialisation";
+}
+
+Player	*Game::getPlayer()
+{
+	return (player);
 }

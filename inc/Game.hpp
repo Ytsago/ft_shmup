@@ -2,7 +2,7 @@
 # define GAME_HPP
 
 #include "entity.hpp"
-#include <iostream>
+#include "player.hpp"
 #include <ncurses.h>
 #include <vector>
 
@@ -11,7 +11,7 @@ class Game {
 		Game();										//Default constructor
 		Game(int nLines, int nCols, int startX, int startY);
 		~Game();										//Destructor
-		void	init(int nLines, int nCols, int startX, int startY);
+		void	init();
 		WINDOW*	getWin() const;
 	class InitFailedException : public std::exception {
 		public:
@@ -22,6 +22,7 @@ class Game {
 		void	removeEntity();
 		void	worldRender();
 		void	worldUpdate();
+		Player	*getPlayer();
 
 	private:
 		int _nLine;
@@ -30,6 +31,7 @@ class Game {
 		int _startY;
 		std::vector<Entity*>	_entities;	
 		WINDOW*	_screen;
+		Player	*player;
 };
 #endif
 

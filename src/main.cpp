@@ -1,28 +1,28 @@
 #include <ncurses.h>
 #include <iostream>
-#include <sstream>
-#include <string>
 #include "Game.hpp"
 
-int	getInput() {
-	return getch();
-}
+#define NB_LINES 40
+#define NB_COLS 100
+#define START_X	5
+#define START_Y 10
 
 int main() {
-	Game game;
+	Game game(NB_LINES, NB_COLS, START_X + 2, START_Y + 2);
 	try {
-		game.init(40, 100, 5, 10);
+		game.init();
 	}
 	catch (std::exception &e) {
 		std::cout << e.what();
 		return 1;
 	}
 	int input;
-	while (1) {
+	Player	*player = game.getPlayer();
+	game.worldRender();
+	while ((input = getch()) != 'q') {
+		player->handle_input(input);
+		// game.worldUpdate();
 		game.worldRender();
-		input = getInput();
-		if (input == 'a')
-			break;
 	}
 	return 0;
 }
