@@ -26,6 +26,7 @@ void	Game::init() {
 		|| refresh() == ERR
 		|| wrefresh(this->_screen) == ERR)
 		throw Game::InitFailedException();
+
 }
 
 Game::~Game() {
@@ -42,6 +43,9 @@ void	Game::launch() {
 	}
 }
 
+void	Game::newEntity(Entity* element) {
+	this->_entities.push_back(element);
+}
 void	Game::worldRender() {
 	werase(this->_screen);
 	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
@@ -58,6 +62,8 @@ void	Game::worldUpdate() {
 	Entity*	curr;
 
 	for (it = this->_entities.begin(); it != this->_entities.end(); it++) {
+		if (it == this->_entities.end())
+			break;
 		curr = *it;
 		curr->update(*this);
 	}

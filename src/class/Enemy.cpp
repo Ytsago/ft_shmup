@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 13:46:59 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 14:25:53 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/29 14:43:33 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	BasicEnemy::render(WINDOW *screen)
 
 void	BasicEnemy::shoot(Game &game)
 {
-	game.getEntities().push_back(new BasicProjectile(x - 1, y));
+	game.newEntity(new BasicProjectile(this->x - 1, this->y, LEFT));
 }
 
 void	BasicEnemy::update(Game &game)

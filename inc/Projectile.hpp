@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 11:03:09 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 14:26:47 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/29 14:46:38 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,9 @@ class Projectile: public Entity
 {
 public:
 	Projectile(int x, int y);
-	void	render(WINDOW *screen);
-	void	update(Game& game);
+	virtual void	render(WINDOW *screen);
+	virtual void	update(Game& game);
+	virtual void	shoot(Game& game) {(void) game;};
 
 };
 
@@ -38,9 +39,9 @@ class BasicProjectile: public Projectile {
 
 	public:
 
-	virtual void	update(Game& game);
-	virtual void	render(WINDOW* screen);
-	virtual void	shoot(Game& game);
+	void	update(Game& game);
+	void	render(WINDOW* screen);
+	void	shoot(Game& game);
 	BasicProjectile(int x, int y, Direction dir);
 };
 

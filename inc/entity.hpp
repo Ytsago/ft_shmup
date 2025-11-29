@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:23:28 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 14:24:19 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/29 14:46:59 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ public:
 	Entity();
 	virtual	void	render(WINDOW *screen) = 0;
 	virtual void	update(Game &game) = 0;
-	virtual	void	shoot(Game &game);
+	virtual	void	shoot(Game &game) = 0;
 };
 
 #endif

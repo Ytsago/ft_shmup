@@ -12,10 +12,8 @@ void	Player::render(WINDOW *screen)
 	mvwprintw(screen, y, x, "%s", display.c_str());
 }
 
-void	shoot(Game& game) {
-	BasicProjectile*	bullet;
-
-	bullet = new BasicProjectile();
+void	Player::shoot(Game& game) {
+	game.newEntity(new BasicProjectile(this->x, this->y, RIGHT));
 }
 
 void	Player::update(Game& game) {
@@ -42,5 +40,3 @@ int	Player::handle_input()
 		return 1;
 	return 0;
 };
-
-void	Player::update(Game &game) {};

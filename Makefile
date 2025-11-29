@@ -1,6 +1,6 @@
 # -----------RULES-----------#
 
-CFLAGS = -Wall -Wextra -Werror -MMD -MP 
+CFLAGS = -Wall -Wextra -Werror -MMD -MP -g3
 CC = c++
 AR = ar
 ARFLAG = -rcs
@@ -18,9 +18,9 @@ OBJDIR = .Obj/
 
 MAIN =	main.cpp
 
-CLASS = Game.cpp player.cpp entity.cpp
+CLASS = Game.cpp player.cpp entity.cpp Projectile.cpp Enemy.cpp
 
-INC = Game.hpp player.hpp entity.hpp
+INC = Game.hpp player.hpp entity.hpp Projectile.hpp Enemy.hpp
 
 # -----------SRCS-----------#
 

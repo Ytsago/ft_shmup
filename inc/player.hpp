@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:34:06 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 14:24:26 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/29 14:34:53 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define PLAYER_HPP
 
 #include "entity.hpp"
+#include "Projectile.hpp"
 
 class Player: public Entity
 {

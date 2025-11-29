@@ -5,7 +5,6 @@
 #include "player.hpp"
 #include <ncurses.h>
 #include <vector>
-#include "Projectile.hpp"
 
 class Game {
 	public:

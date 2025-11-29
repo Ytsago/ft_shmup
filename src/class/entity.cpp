@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:25:29 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 14:15:09 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/29 14:37:09 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,4 +44,3 @@ Entity::Entity()
 	this->nb_lives = 1;
 }
 
-void	Entity::shoot(Game &game) {};
