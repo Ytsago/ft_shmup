@@ -1,7 +1,27 @@
 #include "Game.hpp"
 #include <ncurses.h>
 #include "player.hpp"
+#include "Enemy.hpp"
+#include <sys/time.h>
 
+int    delta_time(struct timeval *time, int threshold)
+{
+    int                delta;
+    struct timeval    new_time;
+
+    if (gettimeofday(&new_time, NULL) == -1)
+        exit(1);
+    if (time->tv_usec < new_time.tv_usec)
+        delta = new_time.tv_usec - time->tv_usec;
+    else
+        delta = 1000000 + new_time.tv_usec - time->tv_usec;
+    if (delta >= threshold)
+    {
+        time->tv_usec = new_time.tv_usec;
+        return (1);
+    }
+    return (0);
+}
 
 Game::Game(int nLines, int nCols, int startX, int startY) : _nLine(nLines), _nCols(nCols), _startX(startX), _startY(startY), _screen(NULL) {
 	player = new Player(2, 2, 1, "@");
@@ -26,7 +46,6 @@ void	Game::init() {
 		|| refresh() == ERR
 		|| wrefresh(this->_screen) == ERR)
 		throw Game::InitFailedException();
-
 }
 
 Game::~Game() {
@@ -44,7 +63,12 @@ Game::~Game() {
 }
 
 void	Game::launch() {
-	for (int input = 0; input != 'q'; input = wgetch(this->_screen)) {
+	struct timeval	time;
+	gettimeofday(&time, NULL);
+	this->newEntity(new BasicEnemy(95, 20, 1, "Y"), this->getEntities());
+	for (int input = 0; input != 'q' ; input = wgetch(this->_screen)) {
+		if (!delta_time(&time, 16676))
+			continue ;
 		this->player->setIntput(input);
 		this->worldUpdate();
 		this->worldRender();
@@ -52,14 +76,17 @@ void	Game::launch() {
 	}
 }
 
-void	Game::newEntity(Entity* element, std::vector<Entity*> cat) {
-	cat.push_back(element);
+void	Game::newEntity(Entity* element, std::vector<Entity*> *cat) {
+	cat->push_back(element);
 }
 
-std::vector<Entity*>	Game::getBullets() {
-	return this->_bullet;
+std::vector<Entity*>	*Game::getBullets() {
+	return &(this->_bullet);
 }
 
+std::vector<Entity*>	*Game::getEntities() {
+	return &(this->_entities);
+}
 
 void	Game::worldRender() {
 	werase(this->_screen);

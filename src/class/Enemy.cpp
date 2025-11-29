@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 13:46:59 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 14:43:33 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/29 16:34:37 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,14 +25,14 @@ void	BasicEnemy::render(WINDOW *screen)
 
 void	BasicEnemy::shoot(Game &game)
 {
-	game.newEntity(new BasicProjectile(this->x - 1, this->y, LEFT));
+	game.newEntity(new BasicProjectile(this->x - 1, this->y, LEFT), game.getBullets());
 }
 
 void	BasicEnemy::update(Game &game)
 {
-	int	choice = rand() % 5;
-	if (choice == 0)
-		shoot(game);
-	else
+	if (frame % 20 == 0)
 		x--;
+	else if (rand() % 20 == 19)
+		shoot(game);
+	frame++;
 }
