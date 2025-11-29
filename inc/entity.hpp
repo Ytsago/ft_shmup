@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:23:28 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 11:34:28 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/29 11:53:21 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@ public:
 	Entity(int x, int y, string display);
 	Entity(int x, int y);
 	Entity();
-	virtual	void	move();
-	virtual	void	render();
+	virtual	void	move() = 0;
+	virtual	void	render() = 0;
 };
 
 #endif

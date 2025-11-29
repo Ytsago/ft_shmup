@@ -9,20 +9,20 @@ int	getInput() {
 }
 
 int main() {
+	Game game;
 	try {
-		Game game(40, 100, 5, 10);
+		game.init(40, 100, 5, 10);
 	}
 	catch (std::exception &e) {
 		std::cout << e.what();
-		cbreak();
-		echo();
-		endwin();
 		return 1;
 	}
 	int input;
 	while (1) {
+		game.worldRender();
 		input = getInput();
 		if (input == 'a')
 			break;
 	}
+	return 0;
 }
