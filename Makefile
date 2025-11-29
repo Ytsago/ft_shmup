@@ -1,6 +1,6 @@
 # -----------RULES-----------#
 
-CFLAGS = -Wall -Wextra -Werror -MMD -MP
+CFLAGS = -MMD -MP 
 CC = c++
 AR = ar
 ARFLAG = -rcs
@@ -17,9 +17,9 @@ OBJDIR = .Obj/
 
 MAIN =	main.cpp
 
-CLASS = 
+CLASS = Game.cpp
 
-INC = 
+INC = Game.hpp
 
 # -----------SRCS-----------#
 
@@ -43,7 +43,7 @@ NAME = ft_shmup
 all: $(NAME)
 
 $(NAME): $(LIBS) $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LIBS)
+	$(CC) $(CFLAGS) -lncurses  $(OBJS) -o $(NAME) $(LIBS)
 
 $(OBJDIR)%.o: $(SRCDIR)%.cpp Makefile | $(OBJDIR)
 	$(CC) $(CFLAGS) -I $(INCDIR) $(if $(LIBS),-I $(LIBDIR)$(INCDIR)) -c $< -o $@ 

@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:34:06 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 10:36:49 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/29 10:48:01 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 #include "entity.hpp"
 
-class Player: Entity
+class Player: public Entity
 {
 };
 
