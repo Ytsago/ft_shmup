@@ -3,6 +3,9 @@
 #include "player.hpp"
 #include "Enemy.hpp"
 #include <sys/time.h>
+#include <csignal>
+
+extern sig_atomic_t g_sig;
 
 int    delta_time(struct timeval *time, int threshold)
 {
@@ -36,7 +39,7 @@ Game::Game() : _screen(NULL) {
 void	Game::init() {
 	if (!initscr())
 		throw Game::InitFailedException();
-	this->_screen = newwin(_nLine, _nCols, _startY, _startX);
+	this->_screen = subwin(stdscr, _nLine, _nCols, 0, 0);
 	if (!this->_screen)
 		throw Game::InitFailedException();
 	if (cbreak() == ERR
@@ -65,12 +68,24 @@ void	Game::launch() {
 	gettimeofday(&time, NULL);
 	this->newEntity(new BasicEnemy(95, 20, 1, "Y"));
 	for (int input = 0; input != 'q' ; input = wgetch(this->_screen)) {
-		if (!delta_time(&time, 16676))
+		if (!delta_time(&time, 16676)) {
+			napms(1);
 			continue ;
+		}
+		if (g_sig == SIGWINCH) {
+			endwin();
+			clear();
+			wrefresh(this->_screen);
+			g_sig = -1;
+		}
+		if (COLS < this->_nCols || LINES <= this->_nLine) {
+			mvwprintw(this->_screen, LINES / 2, COLS / 2 - 13 / 2, "Win to small");
+			wrefresh(this->_screen);
+			continue;
+		}
 		this->player->setIntput(input);
 		this->worldUpdate();
 		this->worldRender();
-		napms(20);
 	}
 }
 
