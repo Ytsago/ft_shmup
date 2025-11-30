@@ -13,8 +13,7 @@ typedef enum
 
 class ABullet : public AEntity {
 	public:
-		ABullet(int x, int y, Direction dir);
-		ABullet(int x, int y, Direction dir, string display);
+		ABullet(int x, int y, int nbLives, Direction dir, std::string display);
 		~ABullet();
 	
 		virtual void	render(WINDOW *screen) = 0;

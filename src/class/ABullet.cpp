@@ -1,10 +1,6 @@
 #include "ABullet.hpp"
 
-ABullet::ABullet(int x, int y, Direction dir) : AEntity(x, y), direction(dir) {
-	this->id = BULLET;
-}
-
-ABullet::ABullet(int x, int y, Direction dir, string display) : AEntity(x, y, display), direction(dir) {
+ABullet::ABullet(int x, int y, int nbLives, Direction dir, std::string display) : AEntity(x, y, nbLives, display), direction(dir) {
 	this->id = BULLET;
 }
 

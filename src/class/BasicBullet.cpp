@@ -1,10 +1,12 @@
 #include "BasicBullet.hpp"
 
-BasicBullet::BasicBullet(int x, int y, Direction dir) : ABullet(x, y, dir, "-") {
+const constexpr char BasicBullet::SPRITE[];
+
+BasicBullet::BasicBullet(int x, int y, Direction dir) : ABullet(x, y, LIVES, dir, SPRITE) {
 
 }
 
-BasicBullet::BasicBullet(int x, int y, Direction dir, string display) : ABullet(x, y, dir, display) {
+BasicBullet::BasicBullet(int x, int y, Direction dir, string display) : ABullet(x, y, LIVES, dir, display) {
 
 }
 

@@ -14,6 +14,8 @@ class BasicBullet : public ABullet {
 		void	shoot(Game& game);
 
 	private:
+		const static constexpr char SPRITE[] = "+";
+		const static int			LIVES = 1;
 
 };
 #endif
