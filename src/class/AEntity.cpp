@@ -6,12 +6,13 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:25:29 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 14:23:02 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/30 16:02:01 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "AEntity.hpp"
 #include "Game.hpp"
+#include "ABullet.hpp"
 
 AEntity::AEntity(int x, int y, string display)
 {

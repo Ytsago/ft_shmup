@@ -42,6 +42,10 @@ void	OmniEnemy::shoot(Game &game)
 void	OmniEnemy::collide(Game& game) {
 	if (this->check_collision(game) || this->check_outbound(game))
 		this->nb_lives--;
+	if (this->check_outbound(game))
+		game.addToScore(-75);
+	else if (this->check_collision(game))
+		game.addToScore(150);
 }
 
 void	OmniEnemy::update(Game &game)

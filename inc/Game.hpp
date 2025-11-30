@@ -34,6 +34,7 @@ public:
 		int						computeDif();
 		std::list<AEntity*>&	getFriends();
 		std::list<AEntity*>&	getFoes();
+		void					addToScore(int incr);
 		
 
 	private:
@@ -46,8 +47,7 @@ public:
 		WINDOW*					_screen;
 		Player					*player;
 		long					_elapsed_time;
-		unsigned				_score;
+		int						_score;
 		unsigned long			_frame;
 };
 #endif
-

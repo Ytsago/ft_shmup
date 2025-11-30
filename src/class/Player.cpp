@@ -1,6 +1,8 @@
 #include <ncurses.h>
 #include "Player.hpp"
 #include "Game.hpp"
+#include "BasicBullet.hpp"
+
 Player::Player(int x, int y, int nb_lives, string display) : AEntity(x, y, nb_lives, display) {
 	this->input = 0;
 	this->id = PLAYER;	
@@ -17,10 +19,12 @@ void	Player::shoot(Game& game) {
 	bullet = new BasicBullet(this->x + 1, this->y, RIGHT);
 	bullet->setShooter(PLAYER);
 	game.newEntity(bullet, PLAYER);
+	this->last_shoot = this->frame;
 }
 
 void	Player::update(Game& game) {
-	if (this->handle_input(game)) {
+	frame++;
+	if (this->handle_input(game) && this->frame - this->last_shoot > 30) {
 		this->shoot(game);	
 	}
 };

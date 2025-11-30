@@ -5,5 +5,5 @@ AEnemy::AEnemy(int x, int y, int nbLive, std::string display) : AEntity(x, y, nb
 }
 
 AEnemy::AEnemy(int x, int y, int nbLive, const char display[]) : AEntity(x, y, nbLive, std::string(display)) {
-
+	this->id = ENEMY;
 }
