@@ -1,9 +1,7 @@
 #include "Game.hpp"
-#include <ncurses.h>
-#include "player.hpp"
-#include "Enemy.hpp"
 #include <sys/time.h>
 #include <csignal>
+#include "BasicEnemy.hpp"
 
 extern sig_atomic_t g_sig;
 
@@ -57,7 +55,7 @@ Game::~Game() {
 	echo();
 	delwin(this->_screen);
 	endwin();
-	std::list<Entity*>::iterator lstIt;
+	std::list<AEntity*>::iterator lstIt;
 	for (lstIt = this->_allEntities.begin(); lstIt != this->_allEntities.end(); lstIt++) {
 		delete *lstIt;
 	}
@@ -67,7 +65,7 @@ void	Game::launch() {
 	struct timeval	time;
 	gettimeofday(&time, NULL);
 	this->newEntity(new BasicEnemy(95, 20, 1, "Y"));
-	this->newEntity(new OmniEnemy(95, 15, 1, "O"));
+	// this->newEntity(new OmniEnemy(95, 15, 1, "O"));
 	for (int input = 0; input != 'q' ; input = wgetch(this->_screen)) {
 		if (!delta_time(&time, 16676)) {
 			usleep(1000000/60);
@@ -90,25 +88,25 @@ void	Game::launch() {
 	}
 }
 
-void	Game::newEntity(Entity* element) { 
+void	Game::newEntity(AEntity* element) { 
 	this->_allEntities.push_back(element); 
 }
 
 void	Game::worldRender() {
-	std::list<Entity*>::iterator	lit;
+	std::list<AEntity*>::iterator	lit;
 
 	werase(this->_screen);
 	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
 	for (lit = this->_allEntities.begin(); lit != this->_allEntities.end(); lit++) {
-		Entity* curr = *lit;
+		AEntity* curr = *lit;
 		curr->render(this->_screen);
 	}
 	wrefresh(this->_screen);
 }
 
 void	Game::worldUpdate() {
-	Entity*	curr;
-	std::list<Entity*>::iterator	lit;
+	AEntity*	curr;
+	std::list<AEntity*>::iterator	lit;
 
 	for (lit = this->_allEntities.begin(); lit != this->_allEntities.end(); lit++) {
 		curr = *lit;
@@ -142,7 +140,7 @@ int		Game::getNbLines()
 
 void	Game::cleanDead()
 {
-	this->_allEntities.remove_if([](Entity *e){
+	this->_allEntities.remove_if([](AEntity *e){
 		if (e->getHP() <= 0)
 		{
 			delete e;
@@ -152,7 +150,7 @@ void	Game::cleanDead()
 	});
 }
 
-std::list<Entity*>	Game::getEntities()
+std::list<AEntity*>	Game::getEntities()
 {
 	return (this->_allEntities);
 }

@@ -1,10 +1,7 @@
 #include <ncurses.h>
-#include "player.hpp"
-#include "entity.hpp"
+#include "Player.hpp"
 #include "Game.hpp"
-#include "Projectile.hpp"
-
-Player::Player(int x, int y, int nb_lives, string display) : Entity(x, y, nb_lives, display) {
+Player::Player(int x, int y, int nb_lives, string display) : AEntity(x, y, nb_lives, display) {
 	this->input = 0;
 	this->id = PLAYER;	
 }
@@ -15,9 +12,9 @@ void	Player::render(WINDOW *screen)
 }
 
 void	Player::shoot(Game& game) {
-	BasicProjectile*	bullet;
+	BasicBullet*	bullet;
 
-	bullet = new BasicProjectile(this->x + 1, this->y, RIGHT);
+	bullet = new BasicBullet(this->x + 1, this->y, RIGHT);
 	game.newEntity(bullet);
 }
 

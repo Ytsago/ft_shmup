@@ -1,19 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   entity.cpp                                         :+:      :+:    :+:   */
+/*   AEntity.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:25:29 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 09:39:05 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/30 10:40:07 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "entity.hpp"
+#include "AEntity.hpp"
 #include "Game.hpp"
 
-Entity::Entity(int x, int y, string display)
+AEntity::AEntity(int x, int y, string display)
 {
 	this->x = x;
 	this->y = y;
@@ -23,7 +23,7 @@ Entity::Entity(int x, int y, string display)
 	this->id = NONE; 
 }
 
-Entity::Entity(int x, int y)
+AEntity::AEntity(int x, int y)
 {
 	this->x = x;
 	this->y = y;
@@ -33,7 +33,7 @@ Entity::Entity(int x, int y)
 	this->id = NONE; 
 }
 
-Entity::Entity(int x, int y, int nb_lives, string display)
+AEntity::AEntity(int x, int y, int nb_lives, string display)
 {
 	this->x = x;
 	this->y = y;
@@ -43,7 +43,7 @@ Entity::Entity(int x, int y, int nb_lives, string display)
 	this->id = NONE; 
 }
 
-Entity::Entity()
+AEntity::AEntity()
 {
 	this->x = 0;
 	this->y = 0;
@@ -53,12 +53,16 @@ Entity::Entity()
 	this->id = NONE; 
 }
 
-int	Entity::getHP()
+int	AEntity::getHP()
 {
 	return (this->nb_lives);
 }
 
-bool	Entity::check_outbound(Game &game)
+const std::string& AEntity::getSprite() const {
+	return this->display;
+}
+
+bool	AEntity::check_outbound(Game &game)
 {
 	if (this->y < 1
 		|| this->y > game.getNbLines() - 1
@@ -68,7 +72,7 @@ bool	Entity::check_outbound(Game &game)
 	return (false);
 }
 
-bool	Entity::check_collision(Game &game)
+bool	AEntity::check_collision(Game &game)
 {
 	int	occ;
 
