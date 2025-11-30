@@ -143,6 +143,16 @@ int		Game::getNbLines()
 void	Game::cleanDead()
 {
 	this->_allEntities.remove_if([](Entity *e){
-        return e->getHP() <= 0;
-    });
+		if (e->getHP() <= 0)
+		{
+			delete e;
+			return (true);
+		}
+		return (false);
+	});
+}
+
+std::list<Entity*>	Game::getEntities()
+{
+	return (this->_allEntities);
 }

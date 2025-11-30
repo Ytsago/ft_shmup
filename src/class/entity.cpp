@@ -67,3 +67,17 @@ bool	Entity::check_outbound(Game &game)
 		return (true);
 	return (false);
 }
+
+bool	Entity::check_collision(Game &game)
+{
+	int	occ;
+
+	occ = 0;
+	for (auto *e : game.getEntities()) {
+		if (this->x == e->x && this->y == e->y)
+			occ++;
+		if (occ == 2)
+			return (true);
+	}
+	return (false);
+}

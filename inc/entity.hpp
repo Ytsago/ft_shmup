@@ -47,6 +47,7 @@ public:
 	virtual ~Entity() {};
 	int				getHP();
 	bool			check_outbound(Game &game);
+	bool			check_collision(Game &game);
 };
 
 #endif

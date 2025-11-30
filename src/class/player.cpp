@@ -25,6 +25,8 @@ void	Player::update(Game& game) {
 	if (this->handle_input(game)) {
 		this->shoot(game);	
 	}
+	if (this->check_collision(game))
+		this->nb_lives--;
 };
 
 void	Player::setIntput(int c) {

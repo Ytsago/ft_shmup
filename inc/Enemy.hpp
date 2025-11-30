@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 13:41:18 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 08:26:34 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/30 09:35:03 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ class Enemy: public Entity
 public:
 	Enemy(int x, int y, int nb_lives, string display);
 	virtual ~Enemy() {};
-	bool	check_outbound(Game &game);
 };
 
 class BasicEnemy: public Enemy
