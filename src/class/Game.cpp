@@ -25,7 +25,7 @@ int    delta_time(struct timeval *time, int threshold)
 }
 
 Game::Game(int nLines, int nCols, int startX, int startY) : _nLine(nLines), _nCols(nCols), _startX(startX), _startY(startY), _screen(NULL) {
-	player = new Player(2, 2, 1, "=:@>");
+	player = new Player(2, 2, 3, "=:@>");
 	this->_allEntities.push_back(player);
 };
 
@@ -48,6 +48,7 @@ void	Game::init() {
 		|| wrefresh(this->_screen) == ERR
 		|| keypad(this->_screen, true))
 		throw Game::InitFailedException();
+	this->_score = 0;
 }
 
 Game::~Game() {
@@ -62,8 +63,9 @@ Game::~Game() {
 }
 
 void	Game::launch() {
-	struct timeval	time;
+	struct timeval	time, start, now;
 	gettimeofday(&time, NULL);
+	gettimeofday(&start, NULL);
 	this->newEntity(new BasicEnemy(95, 20, 1, "Y"));
 	// this->newEntity(new OmniEnemy(95, 15, 1, "O"));
 	for (int input = 0; input != 'q' ; input = wgetch(this->_screen)) {
@@ -82,6 +84,8 @@ void	Game::launch() {
 			wrefresh(this->_screen);
 			continue;
 		}*/
+		gettimeofday(&now, NULL);
+		this->_elapsed_time = now.tv_sec - start.tv_sec;
 		this->player->setIntput(input);
 		this->worldUpdate();
 		this->worldRender();
@@ -97,6 +101,7 @@ void	Game::worldRender() {
 
 	werase(this->_screen);
 	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
+	mvwprintw(this->_screen, 0, 5, " time : %02ld: %02ld - score : %u - HP : %d ", _elapsed_time / 60, _elapsed_time % 60, this->_score, this->player->getHP());
 	for (lit = this->_allEntities.begin(); lit != this->_allEntities.end(); lit++) {
 		AEntity* curr = *lit;
 		curr->render(this->_screen);
