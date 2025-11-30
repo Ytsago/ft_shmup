@@ -61,13 +61,29 @@ void	Player::collide(Game& game) {
 int	Player::handle_input(Game &game)
 {
 	if ((this->input == KEY_UP || this->input == 'w') && y > 1)
+	{
 		y--;
+		this->dir = UP;
+		this->display = "^";
+	}
 	else if ((this->input == KEY_DOWN || this->input == 's') && y < game.getNbLines() - 2)
+	{
 		y++;
+		this->dir = DOWN;
+		this->display = "f";
+	}
 	else if ((this->input == KEY_RIGHT || this->input == 'd') && x < 10)
+	{
 		x++;
+		this->dir = RIGHT;
+		this->display = ">";
+	}
 	else if ((this->input == KEY_LEFT || this->input == 'a') && x > 1)
+	{
 		x--;
+		this->dir = LEFT;
+		this->display = "<";
+	}
 	else if (this->input == ' ')
 		return 1;
 	else if (this->input == 'n')

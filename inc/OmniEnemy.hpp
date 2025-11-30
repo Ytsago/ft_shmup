@@ -18,6 +18,7 @@ class OmniEnemy : public AEnemy {
 	private:
 		const static char constexpr SPRITE[] = "O";
 		const static int			LIVES = 1;
+		int						variant;
 
 };
 #endif

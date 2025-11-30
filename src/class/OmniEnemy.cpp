@@ -5,15 +5,15 @@
 const char constexpr OmniEnemy::SPRITE[];
 
 OmniEnemy::OmniEnemy(int x, int y, int nbLives, std::string display) : AEnemy(x, y, nbLives, display) {
-
+	this->variant = rand() % 2;
 }
 
 OmniEnemy::OmniEnemy(int x, int y ,int nbLives) : AEnemy(x, y, nbLives, SPRITE) {
-	
+	this->variant = rand() % 2;
 }
 
 OmniEnemy::OmniEnemy(int x, int y) : AEnemy(x, y, LIVES, SPRITE) {
-
+	this->variant = rand() % 2;
 }
 
 void	OmniEnemy::render(WINDOW *screen)
@@ -23,10 +23,25 @@ void	OmniEnemy::render(WINDOW *screen)
 
 void	OmniEnemy::shoot(Game &game)
 {
-	BasicBullet*	leftBullet = new BasicBullet(this->x - 1, this->y, LEFT);
-	BasicBullet*	rightBullet = new BasicBullet(this->x + 1, this->y, RIGHT);
-	BasicBullet*	upBullet = new BasicBullet(this->x, this->y - 1, UP);
-	BasicBullet*	downBullet = new BasicBullet(this->x, this->y + 1, DOWN);
+	BasicBullet*	leftBullet;
+	BasicBullet*	rightBullet;
+	BasicBullet*	upBullet;
+	BasicBullet*	downBullet;
+
+	if (!this->variant)
+	{
+		leftBullet = new BasicBullet(this->x - 1, this->y, LEFT);
+		rightBullet = new BasicBullet(this->x + 1, this->y, RIGHT);
+		upBullet = new BasicBullet(this->x, this->y - 1, UP);
+		downBullet = new BasicBullet(this->x, this->y + 1, DOWN);
+	}
+	else
+	{
+		leftBullet = new BasicBullet(this->x - 1, this->y - 1, LEFTUP);
+		rightBullet = new BasicBullet(this->x + 1, this->y - 1, RIGHTUP);
+		upBullet = new BasicBullet(this->x - 1, this->y + 1, LEFTDOWN);
+		downBullet = new BasicBullet(this->x + 1, this->y + 1, RIGHTDOWN);
+	}
 
 	leftBullet->setShooter(ENEMY);
 	rightBullet->setShooter(ENEMY);

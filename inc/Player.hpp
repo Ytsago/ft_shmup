@@ -14,6 +14,7 @@
 # define PLAYER_HPP
 
 #include "AEntity.hpp"
+#include "ABullet.hpp"
 
 enum Weapon
 {
@@ -42,6 +43,7 @@ class Player: public AEntity {
 		long	last_shoot;
 		Weapon	weapon;
 		long	full_act;
+		Direction	dir;
 };
 
 #endif
