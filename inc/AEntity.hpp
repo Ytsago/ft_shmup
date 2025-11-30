@@ -3,6 +3,7 @@
 
 #include <string>
 #include <ncurses.h>
+#include <list>
 using namespace std;
 
 enum e_type {
@@ -34,11 +35,12 @@ public:
 	virtual	void	render(WINDOW *screen) = 0;
 	virtual void	update(Game &game) = 0;
 	virtual	void	shoot(Game &game) = 0;
+	virtual void	collide(Game& game) = 0;
 
 	int				getHP();
 	const std::string&	getSprite() const;
 	bool			check_outbound(Game &game);
-	bool			check_collision(Game &game);
+	bool			check_collision(Game& game);
 };
 
 #endif

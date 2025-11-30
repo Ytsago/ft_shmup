@@ -15,20 +15,25 @@ void	Player::shoot(Game& game) {
 	BasicBullet*	bullet;
 
 	bullet = new BasicBullet(this->x + 1, this->y, RIGHT);
-	game.newEntity(bullet);
+	bullet->setShooter(PLAYER);
+	game.newEntity(bullet, PLAYER);
 }
 
 void	Player::update(Game& game) {
 	if (this->handle_input(game)) {
 		this->shoot(game);	
 	}
-	if (this->check_collision(game))
-		this->nb_lives--;
 };
 
 void	Player::setIntput(int c) {
 	this->input = c;
 }
+
+void	Player::collide(Game& game) {
+	if (this->check_collision(game))
+		this->nb_lives--;
+}
+
 
 int	Player::handle_input(Game &game)
 {

@@ -19,16 +19,20 @@ class Game {
 	};
 
 		void	launch();
-		void	newEntity(AEntity* element);
+		void	newEntity(AEntity* element, e_type type);
 		void	removeEntity(AEntity* old);
+
 		void	worldRender();
 		void	worldUpdate();
+		void	worldCollide();
+
 		Player	*getPlayer();
 		int		getNbCols();
 		int		getNbLines();
 		void	cleanDead();
-		int					computeDif();
-		std::list<AEntity*>	getEntities();
+		int						computeDif();
+		std::list<AEntity*>&	getFriends();
+		std::list<AEntity*>&	getFoes();
 		
 
 	private:
@@ -36,7 +40,8 @@ class Game {
 		int						_nCols;
 		int						_startX;
 		int						_startY;
-		std::list<AEntity*>		_allEntities;
+		std::list<AEntity*>		_friends;
+		std::list<AEntity*>		_foes;
 		WINDOW*					_screen;
 		Player					*player;
 		long					_elapsed_time;

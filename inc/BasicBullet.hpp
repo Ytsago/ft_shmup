@@ -12,6 +12,7 @@ class BasicBullet : public ABullet {
 		void	update(Game& game);
 		void	render(WINDOW* screen);
 		void	shoot(Game& game);
+		void	collide(Game& game);
 
 	private:
 		const static constexpr char SPRITE[] = "+";

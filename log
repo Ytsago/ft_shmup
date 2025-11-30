@@ -1,3 +1,616 @@
+#include "ABullet.hpp"
+
+ABullet::ABullet(int x, int y, int nbLives, Direction dir, std::string display) : AEntity(x, y, nbLives, display), direction(dir) {
+	this->id = BULLET;
+}
+
+const Direction&	ABullet::getDir() const {
+	return this->direction;
+}
+
+const e_type&	ABullet::getType() const {
+	return this->origine;
+}
+
+void	ABullet::setShooter(e_type type) {
+	this->origine = type;
+}
+
+ABullet::~ABullet() {
+}
+#include "AEnemy.hpp"
+
+AEnemy::AEnemy(int x, int y, int nbLive, std::string display) : AEntity(x, y, nbLive, display) {
+	this->id = ENEMY;
+}
+
+AEnemy::AEnemy(int x, int y, int nbLive, const char display[]) : AEntity(x, y, nbLive, std::string(display)) {
+
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   AEntity.cpp                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/29 10:25:29 by relaforg          #+#    #+#             */
+/*   Updated: 2025/11/30 14:08:04 by secros           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "AEntity.hpp"
+#include "Game.hpp"
+
+AEntity::AEntity(int x, int y, string display)
+{
+	this->x = x;
+	this->y = y;
+	this->display = display;
+	this->nb_lives = 1;
+	this->frame = 0;
+	this->id = NONE; 
+}
+
+AEntity::AEntity(int x, int y)
+{
+	this->x = x;
+	this->y = y;
+	this->display = "NULL";
+	this->nb_lives = 1;
+	this->frame = 0;
+	this->id = NONE; 
+}
+
+AEntity::AEntity(int x, int y, int nb_lives, string display)
+{
+	this->x = x;
+	this->y = y;
+	this->display = display;
+	this->nb_lives = nb_lives;
+	this->frame = 0;
+	this->id = NONE; 
+}
+
+AEntity::AEntity()
+{
+	this->x = 0;
+	this->y = 0;
+	this->display = "NULL";
+	this->nb_lives = 1;
+	this->frame = 0;
+	this->id = NONE; 
+}
+
+int	AEntity::getHP()
+{
+	return (this->nb_lives);
+}
+
+const std::string& AEntity::getSprite() const {
+	return this->display;
+}
+
+bool	AEntity::check_outbound(Game &game)
+{
+	if (this->y < 1
+		|| this->y > game.getNbLines() - 2
+		|| this->x < 1
+		|| this->x > game.getNbCols() - 2)
+		return (true);
+	return (false);
+}
+
+bool	AEntity::check_collision(Game &game)
+{
+	int	occ;
+	std::list<AEntity*>	lst;
+	
+	switch (this->id) {
+		case NONE:
+			return false;
+			break;
+		case PLAYER:
+			lst = game.getFoes();
+			break;
+		case ENEMY:
+			lst = game.getFriends();
+			break;
+		case BULLET:
+			ABullet*	bullet = dynamic_cast<ABullet*>(this);
+			if (bullet->getType() == ENEMY)
+				lst = game.getFriends();
+			else
+				lst = game.getFoes();
+			break;
+	}
+
+	occ = 0;
+	for (auto *e : lst) {
+		if (this->x == e->x && this->y == e->y)
+			occ++;
+		if (occ == 1)
+			return (true);
+	}
+	return (false);
+}
+#include "BasicBullet.hpp"
+
+const constexpr char BasicBullet::SPRITE[];
+
+BasicBullet::BasicBullet(int x, int y, Direction dir) : ABullet(x, y, LIVES, dir, SPRITE) {
+
+}
+
+BasicBullet::BasicBullet(int x, int y, Direction dir, string display) : ABullet(x, y, LIVES, dir, display) {
+
+}
+
+void	BasicBullet::update(Game& game)
+{
+	Direction direction = this->getDir();
+
+	if (direction == RIGHT)
+		this->x++;
+	else if (direction == LEFT)
+		this->x--;
+	else if (direction == UP)
+		this->y--;
+	else if (direction == DOWN)
+		this->y++;
+	if (this->check_outbound(game))
+		this->nb_lives = 0;
+}
+
+void	BasicBullet::render(WINDOW* screen) {
+	mvwaddstr(screen, this->y, this->x, this->getSprite().c_str());
+}
+
+void	BasicBullet::shoot(Game& game) {
+	(void) game;
+}
+
+BasicBullet::~BasicBullet() {
+}
+#include "BasicEnemy.hpp"
+#include "Game.hpp"
+
+const char constexpr BasicEnemy::SPRITE[];
+
+BasicEnemy::BasicEnemy(int x, int y, int nbLives, std::string display) : AEnemy(x, y, nbLives, display) {
+}
+
+BasicEnemy::BasicEnemy(int x, int y, int nbLives) : AEnemy(x, y, nbLives, SPRITE) {
+
+};
+
+BasicEnemy::BasicEnemy(int x, int y) : AEnemy(x, y, LIVES, SPRITE) {
+
+}
+
+void	BasicEnemy::render(WINDOW *screen)
+{
+	mvwaddstr(screen, y, x, display.c_str());
+}
+
+void	BasicEnemy::shoot(Game &game)
+{
+	BasicBullet*	bullet = new BasicBullet(this->x - 1, this->y, LEFT);
+
+	bullet->setShooter(ENEMY);
+	game.newEntity(bullet, ENEMY);
+}
+
+void	BasicEnemy::update(Game &game)
+{
+	if (this->nb_lives == 0)
+		return ;
+	if (frame % 20 == 0)
+		x--;
+	else if (rand() % 20 == 19)
+		shoot(game);
+	if (this->check_outbound(game) || this->check_collision(game))
+		this->nb_lives = 0;
+	frame++;
+}
+
+BasicEnemy::~BasicEnemy() {
+}
+#include "Enemy.hpp"
+#include "entity.hpp"
+#include "Projectile.hpp"
+#include "Game.hpp"
+
+Enemy::Enemy(int x, int y, int nb_lives, string display) : Entity(x, y, nb_lives, display) {}
+BasicEnemy::BasicEnemy(int x, int y, int nb_lives, string display) : Enemy(x, y, nb_lives, display) {}
+OmniEnemy::OmniEnemy(int x, int y, int nb_lives, string display) : Enemy(x, y, nb_lives, display) {}
+
+void	BasicEnemy::render(WINDOW *screen)
+{
+	mvwprintw(screen, y, x, "%s", display.c_str());
+}
+
+void	BasicEnemy::shoot(Game &game)
+{
+	game.newEntity(new BasicProjectile(this->x - 1, this->y, LEFT));
+}
+
+void	BasicEnemy::update(Game &game)
+{
+	if (frame % 20 == 0)
+		x--;
+	else if (rand() % 20 == 19)
+		shoot(game);
+	if (this->check_outbound(game) || this->check_collision(game))
+		this->nb_lives = 0;
+	frame++;
+}
+
+void	OmniEnemy::render(WINDOW *screen)
+{
+	mvwprintw(screen, y, x, "%s", display.c_str());
+}
+
+void	OmniEnemy::shoot(Game &game)
+{
+	game.newEntity(new BasicProjectile(this->x - 1, this->y, LEFT));
+	game.newEntity(new BasicProjectile(this->x + 1, this->y, RIGHT));
+	game.newEntity(new BasicProjectile(this->x, this->y - 1, UP));
+	game.newEntity(new BasicProjectile(this->x, this->y + 1, DOWN));
+}
+
+void	OmniEnemy::update(Game &game)
+{
+	if (frame % 20 == 0)
+		x--;
+	else if (rand() % 15 == 0)
+		shoot(game);
+	if (this->check_outbound(game) || this->check_collision(game))
+		this->nb_lives = 0;
+	frame++;
+}
+#include "Game.hpp"
+#include <sys/time.h>
+#include <csignal>
+#include <cmath>
+#include "BasicEnemy.hpp"
+#include "OmniEnemy.hpp"
+
+extern sig_atomic_t g_sig;
+
+int    delta_time(struct timeval *time, int threshold)
+{
+    int                delta;
+    struct timeval    new_time;
+
+    if (gettimeofday(&new_time, NULL) == -1)
+        exit(1);
+    if (time->tv_usec < new_time.tv_usec)
+        delta = new_time.tv_usec - time->tv_usec;
+    else
+        delta = 1000000 + new_time.tv_usec - time->tv_usec;
+    if (delta >= threshold)
+    {
+        time->tv_usec = new_time.tv_usec;
+        return (1);
+    }
+    return (0);
+}
+
+Game::Game(int nLines, int nCols, int startX, int startY) : _nLine(nLines), _nCols(nCols), _startX(startX), _startY(startY), _screen(NULL) {
+	player = new Player(2, 2, 3, "=:@>");
+	this->_friends.push_back(player);
+};
+
+Game::Game() : _screen(NULL) {
+	player = new Player(10, 5, 1, "@");
+	this->_friends.push_back(player);
+}
+
+void	Game::init() {
+	if (!initscr())
+		throw Game::InitFailedException();
+	this->_screen = newwin( _nLine, _nCols, 0, 0);
+	if (!this->_screen)
+		throw Game::InitFailedException();
+	if (cbreak() == ERR
+		|| curs_set(FALSE) == ERR
+		|| noecho() == ERR 
+		|| nodelay(this->_screen, TRUE) == ERR
+		|| refresh() == ERR
+		|| wrefresh(this->_screen) == ERR
+		|| keypad(this->_screen, true))
+		throw Game::InitFailedException();
+	this->_score = 0;
+	this->_frame = 0;
+}
+
+Game::~Game() {
+	nocbreak();
+	echo();
+	delwin(this->_screen);
+	endwin();
+	std::list<AEntity*>::iterator lstIt;
+	for (lstIt = this->_foes.begin(); lstIt != this->_foes.end(); lstIt++) {
+		delete *lstIt;
+	}
+	for (lstIt = this->_friends.begin(); lstIt != this->_friends.end(); lstIt++) {
+		delete *lstIt;
+	}
+}
+
+void	Game::launch() {
+	struct timeval	time, start, now;
+	gettimeofday(&time, NULL);
+	gettimeofday(&start, NULL);
+	for (int input = 0; input != 'q' && this->player->getHP() ; input = wgetch(this->_screen)) {
+		if (!delta_time(&time, 16676)) {
+			usleep(1000000/60);
+			continue ;
+		}
+		gettimeofday(&now, NULL);
+		this->_elapsed_time = now.tv_sec - start.tv_sec;
+		if (this->_frame % this->computeDif() == 0)
+		{
+			this->newEntity(new BasicEnemy(this->_nCols - 2, 1 + rand() % (this->_nLine - 2), 1, "Y"), ENEMY);
+		}
+		this->player->setIntput(input);
+		this->worldUpdate();
+		this->worldRender();
+		this->_frame++;
+	}
+}
+
+void	Game::newEntity(AEntity* element, e_type type) { 
+	if (type == ENEMY)
+		this->_foes.push_back(element);
+	else
+		this->_friends.push_back(element);
+}
+
+std::list<AEntity*>&	Game::getFriends() {
+	return this->_friends;
+}
+
+std::list<AEntity*>&	Game::getFoes() {
+	return this->_foes;
+}
+
+void	Game::worldRender() {
+	std::list<AEntity*>::iterator	lit;
+	AEntity*	curr;
+
+	werase(this->_screen);
+	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
+	mvwprintw(this->_screen, 0, 5, " time : %02ld: %02ld - score : %u - HP : %d ",
+		   _elapsed_time / 60, _elapsed_time % 60, this->_score, this->player->getHP());
+	for (lit = this->_friends.begin(); lit != this->_friends.end(); lit++) {
+		curr = *lit;
+		curr->update(*this);
+	}
+	for (lit = this->_foes.begin(); lit != this->_foes.end(); lit++) {
+		curr = *lit;
+		curr->update(*this);
+	}
+	wrefresh(this->_screen);
+}
+
+void	Game::worldUpdate() {
+	AEntity*	curr;
+	std::list<AEntity*>::iterator	lit;
+
+	for (lit = this->_friends.begin(); lit != this->_friends.end(); lit++) {
+		curr = *lit;
+		curr->update(*this);
+	}
+	for (lit = this->_foes.begin(); lit != this->_foes.end(); lit++) {
+		curr = *lit;
+		curr->update(*this);
+	}
+	// this->cleanDead();
+}
+
+WINDOW*	Game::getWin() const {
+	return this->_screen;
+}
+
+const char* Game::InitFailedException::what() const throw() {
+	return "Error during initialisation";
+}
+
+Player	*Game::getPlayer()
+{
+	return (player);
+}
+
+int		Game::getNbCols()
+{
+	return (_nCols);
+}
+
+int		Game::getNbLines()
+{
+	return (_nLine);
+}
+
+void	Game::cleanDead()
+{
+	this->_friends.remove_if([](AEntity *e){
+		if (e->getHP() <= 0)
+		{
+			delete e;
+			return (true);
+		}
+		return (false);
+	});
+	this->_foes.remove_if([](AEntity *e){
+		if (e->getHP() <= 0)
+		{
+			delete e;
+			return (true);
+		}
+		return (false);
+	});
+}
+
+int Game::computeDif() {
+    return 1 + (365.0 / (1.0 + std::exp(0.005 * (this->_elapsed_time - 300.0))));
+}
+#include "OmniEnemy.hpp"
+#include "BasicBullet.hpp"
+#include "Game.hpp"
+
+const char constexpr OmniEnemy::SPRITE[];
+
+OmniEnemy::OmniEnemy(int x, int y, int nbLives, std::string display) : AEnemy(x, y, nbLives, display) {
+
+}
+
+OmniEnemy::OmniEnemy(int x, int y ,int nbLives) : AEnemy(x, y, nbLives, SPRITE) {
+	
+}
+
+OmniEnemy::OmniEnemy(int x, int y) : AEnemy(x, y, LIVES, SPRITE) {
+
+}
+
+void	OmniEnemy::render(WINDOW *screen)
+{
+	mvwprintw(screen, y, x, "%s", display.c_str());
+}
+
+void	OmniEnemy::shoot(Game &game)
+{
+	BasicBullet*	leftBullet = new BasicBullet(this->x - 1, this->y, LEFT);
+	BasicBullet*	rightBullet = new BasicBullet(this->x + 1, this->y, LEFT);
+	BasicBullet*	upBullet = new BasicBullet(this->x, this->y - 1, LEFT);
+	BasicBullet*	downBullet = new BasicBullet(this->x, this->y + 1, LEFT);
+
+	leftBullet->setShooter(ENEMY);
+	rightBullet->setShooter(ENEMY);
+	upBullet->setShooter(ENEMY);
+	downBullet->setShooter(ENEMY);
+
+	game.newEntity(leftBullet, ENEMY);
+	game.newEntity(rightBullet, ENEMY);
+	game.newEntity(upBullet, ENEMY);
+	game.newEntity(downBullet, ENEMY);
+}
+
+void	OmniEnemy::update(Game &game)
+{
+	if (frame % 20 == 0)
+		x--;
+	else if (rand() % 15 == 0)
+		shoot(game);
+	if (this->check_outbound(game) || this->check_collision(game))
+		this->nb_lives = 0;
+	frame++;
+}
+
+
+OmniEnemy::~OmniEnemy() {
+}
+#include <ncurses.h>
+#include "Player.hpp"
+#include "Game.hpp"
+Player::Player(int x, int y, int nb_lives, string display) : AEntity(x, y, nb_lives, display) {
+	this->input = 0;
+	this->id = PLAYER;	
+}
+
+void	Player::render(WINDOW *screen)
+{
+	mvwprintw(screen, y, x, "%s", display.c_str());
+}
+
+void	Player::shoot(Game& game) {
+	BasicBullet*	bullet;
+
+	bullet = new BasicBullet(this->x + 1, this->y, RIGHT);
+	bullet->setShooter(PLAYER);
+	game.newEntity(bullet, PLAYER);
+}
+
+void	Player::update(Game& game) {
+	if (this->handle_input(game)) {
+		this->shoot(game);	
+	}
+	if (this->check_collision(game))
+		this->nb_lives--;
+};
+
+void	Player::setIntput(int c) {
+	this->input = c;
+}
+
+int	Player::handle_input(Game &game)
+{
+	if ((this->input == KEY_UP || this->input == 'w') && y > 1)
+		y--;
+	else if ((this->input == KEY_DOWN || this->input == 's') && y < game.getNbLines() - 2)
+		y++;
+	else if ((this->input == KEY_RIGHT || this->input == 'd') && x < game.getNbCols() - 2)
+		x++;
+	else if ((this->input == KEY_LEFT || this->input == 'a') && x > 1)
+		x--;
+	else if (this->input == ' ')
+		return 1;
+	return 0;
+};
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Projectile.cpp                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/29 11:08:44 by relaforg          #+#    #+#             */
+/*   Updated: 2025/11/30 09:40:13 by secros           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include <ncurses.h>
+#include "Projectile.hpp"
+#include "Game.hpp"
+
+Projectile::Projectile(int x, int y): Entity(x, y, "-") {
+	this->id = BULLET;
+};
+
+BasicProjectile::BasicProjectile(int x, int y, Direction dir): Projectile(x, y)
+{
+	direction = dir;
+}
+
+void	Projectile::update(Game& game) {
+	(void) game;
+};
+void	Projectile::render(WINDOW *screen) {
+	(void) screen;
+};
+
+void	BasicProjectile::update(Game& game)
+{
+	if (direction == RIGHT)
+		this->x++;
+	else if (direction == LEFT)
+		this->x--;
+	else if (direction == UP)
+		this->y--;
+	else if (direction == DOWN)
+		this->y++;
+	if (this->check_outbound(game))
+		this->nb_lives = 0;
+}
+
+void	BasicProjectile::render(WINDOW* screen) {
+	mvwaddstr(screen, this->y, this->x, "-");
+}
+
+void	BasicProjectile::shoot(Game& game) {
+	(void) game;
+}
 #ifndef ABULLET_HPP
 # define ABULLET_HPP
 
@@ -13,8 +626,7 @@ typedef enum
 
 class ABullet : public AEntity {
 	public:
-		ABullet(int x, int y, Direction dir);
-		ABullet(int x, int y, Direction dir, string display);
+		ABullet(int x, int y, int nbLives, Direction dir, std::string display);
 		~ABullet();
 	
 		virtual void	render(WINDOW *screen) = 0;
@@ -38,6 +650,7 @@ class ABullet : public AEntity {
 class AEnemy : public AEntity {
 	public:
 		AEnemy(int x, int y, int nbLive, std::string display);
+		AEnemy(int x, int y, int nbLive, const char display[]);
 		virtual ~AEnemy() {};
 	private:
 };
@@ -102,6 +715,8 @@ class BasicBullet : public ABullet {
 		void	shoot(Game& game);
 
 	private:
+		const static constexpr char SPRITE[] = "+";
+		const static int			LIVES = 1;
 
 };
 #endif
@@ -115,6 +730,7 @@ class BasicEnemy : public AEnemy {
 	public:
 		BasicEnemy(int x, int y, int nbLives, string display);
 		BasicEnemy(int x, int y, int nbLives);
+		BasicEnemy(int x, int y);
 		~BasicEnemy();
 
 		void	render(WINDOW *screen);
@@ -122,6 +738,8 @@ class BasicEnemy : public AEnemy {
 		void	shoot(Game &game);
 
 	private:
+		const static char constexpr SPRITE[] = "Y";
+		const static int			LIVES = 1;
 
 };
 #endif
@@ -191,7 +809,7 @@ class Game {
 	};
 
 		void	launch();
-		void	newEntity(AEntity* element);
+		void	newEntity(AEntity* element, e_type type);
 		void	removeEntity(AEntity* old);
 		void	worldRender();
 		void	worldUpdate();
@@ -199,20 +817,48 @@ class Game {
 		int		getNbCols();
 		int		getNbLines();
 		void	cleanDead();
-		std::list<AEntity*>	getEntities();
+		int						computeDif();
+		std::list<AEntity*>&	getFriends();
+		std::list<AEntity*>&	getFoes();
 		
 
 	private:
-		int _nLine;
-		int _nCols;
-		int _startX;
-		int _startY;
-		std::list<AEntity*>		_allEntities;
-		WINDOW*	_screen;
-		Player	*player;
+		int						_nLine;
+		int						_nCols;
+		int						_startX;
+		int						_startY;
+		std::list<AEntity*>		_friends;
+		std::list<AEntity*>		_foes;
+		WINDOW*					_screen;
+		Player					*player;
+		long					_elapsed_time;
+		unsigned				_score;
+		unsigned long			_frame;
 };
 #endif
 
+#ifndef OMNIENEMY_HPP
+# define OMNIENEMY_HPP
+
+#include "AEnemy.hpp"
+
+class OmniEnemy : public AEnemy {
+	public:
+		~OmniEnemy();
+		OmniEnemy(int x, int y, int nbLives, std::string display);
+		OmniEnemy(int x, int y ,int nbLives);
+		OmniEnemy(int x, int y);
+
+		void	render(WINDOW *screen);
+		void	update(Game &game);
+		void	shoot(Game &game);
+
+	private:
+		const static char constexpr SPRITE[] = "O";
+		const static int			LIVES = 1;
+
+};
+#endif
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
@@ -296,496 +942,3 @@ class BasicProjectile: public Projectile {
 };
 
 #endif
-#include "ABullet.hpp"
-
-ABullet::ABullet(int x, int y, Direction dir) : AEntity(x, y), direction(dir) {
-	this->id = BULLET;
-}
-
-ABullet::ABullet(int x, int y, Direction dir, string display) : AEntity(x, y, display), direction(dir) {
-	this->id = BULLET;
-}
-
-const Direction&	ABullet::getDir() const {
-	return this->direction;
-}
-
-const e_type&	ABullet::getType() const {
-	return this->origine;
-}
-
-void	ABullet::setShooter(e_type type) {
-	this->origine = type;
-}
-
-ABullet::~ABullet() {
-}
-#include "AEnemy.hpp"
-
-AEnemy::AEnemy(int x, int y, int nbLive, std::string display) : AEntity(x, y, nbLive, display) {
-	this->id = ENEMY;
-}
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   AEntity.cpp                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/29 10:25:29 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 10:40:07 by secros           ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-#include "AEntity.hpp"
-#include "Game.hpp"
-
-AEntity::AEntity(int x, int y, string display)
-{
-	this->x = x;
-	this->y = y;
-	this->display = display;
-	this->nb_lives = 1;
-	this->frame = 0;
-	this->id = NONE; 
-}
-
-AEntity::AEntity(int x, int y)
-{
-	this->x = x;
-	this->y = y;
-	this->display = "NULL";
-	this->nb_lives = 1;
-	this->frame = 0;
-	this->id = NONE; 
-}
-
-AEntity::AEntity(int x, int y, int nb_lives, string display)
-{
-	this->x = x;
-	this->y = y;
-	this->display = display;
-	this->nb_lives = nb_lives;
-	this->frame = 0;
-	this->id = NONE; 
-}
-
-AEntity::AEntity()
-{
-	this->x = 0;
-	this->y = 0;
-	this->display = "NULL";
-	this->nb_lives = 1;
-	this->frame = 0;
-	this->id = NONE; 
-}
-
-int	AEntity::getHP()
-{
-	return (this->nb_lives);
-}
-
-const std::string& AEntity::getSprite() const {
-	return this->display;
-}
-
-bool	AEntity::check_outbound(Game &game)
-{
-	if (this->y < 1
-		|| this->y > game.getNbLines() - 1
-		|| this->x < 1
-		|| this->x > game.getNbCols() - 1)
-		return (true);
-	return (false);
-}
-
-bool	AEntity::check_collision(Game &game)
-{
-	int	occ;
-
-	occ = 0;
-	for (auto *e : game.getEntities()) {
-		if (this->x == e->x && this->y == e->y)
-			occ++;
-		if (occ == 2)
-			return (true);
-	}
-	return (false);
-}
-#include "BasicBullet.hpp"
-
-BasicBullet::BasicBullet(int x, int y, Direction dir) : ABullet(x, y, dir, "-") {
-
-}
-
-BasicBullet::BasicBullet(int x, int y, Direction dir, string display) : ABullet(x, y, dir, display) {
-
-}
-
-void	BasicBullet::update(Game& game)
-{
-	Direction direction = this->getDir();
-
-	if (direction == RIGHT)
-		this->x++;
-	else if (direction == LEFT)
-		this->x--;
-	else if (direction == UP)
-		this->y--;
-	else if (direction == DOWN)
-		this->y++;
-	if (this->check_outbound(game))
-		this->nb_lives = 0;
-}
-
-void	BasicBullet::render(WINDOW* screen) {
-	mvwaddstr(screen, this->y, this->x, this->getSprite().c_str());
-}
-
-void	BasicBullet::shoot(Game& game) {
-	(void) game;
-}
-
-BasicBullet::~BasicBullet() {
-}
-#include "BasicEnemy.hpp"
-#include "Game.hpp"
-
-BasicEnemy::BasicEnemy(int x, int y, int nbLives, std::string display) : AEnemy(x, y, nbLives, display) {
-}
-
-BasicEnemy::BasicEnemy(int x, int y, int nbLives) : AEnemy(x, y, nbLives, "Y") {
-
-};
-
-void	BasicEnemy::render(WINDOW *screen)
-{
-	mvwprintw(screen, y, x, "%s", display.c_str());
-}
-
-void	BasicEnemy::shoot(Game &game)
-{
-	game.newEntity(new BasicBullet(this->x - 1, this->y, LEFT));
-}
-
-void	BasicEnemy::update(Game &game)
-{
-	if (frame % 20 == 0)
-		x--;
-	else if (rand() % 20 == 19)
-		shoot(game);
-	if (this->check_outbound(game) || this->check_collision(game))
-		this->nb_lives = 0;
-	frame++;
-}
-
-BasicEnemy::~BasicEnemy() {
-}
-#include "Enemy.hpp"
-#include "entity.hpp"
-#include "Projectile.hpp"
-#include "Game.hpp"
-
-Enemy::Enemy(int x, int y, int nb_lives, string display) : Entity(x, y, nb_lives, display) {}
-BasicEnemy::BasicEnemy(int x, int y, int nb_lives, string display) : Enemy(x, y, nb_lives, display) {}
-OmniEnemy::OmniEnemy(int x, int y, int nb_lives, string display) : Enemy(x, y, nb_lives, display) {}
-
-void	BasicEnemy::render(WINDOW *screen)
-{
-	mvwprintw(screen, y, x, "%s", display.c_str());
-}
-
-void	BasicEnemy::shoot(Game &game)
-{
-	game.newEntity(new BasicProjectile(this->x - 1, this->y, LEFT));
-}
-
-void	BasicEnemy::update(Game &game)
-{
-	if (frame % 20 == 0)
-		x--;
-	else if (rand() % 20 == 19)
-		shoot(game);
-	if (this->check_outbound(game) || this->check_collision(game))
-		this->nb_lives = 0;
-	frame++;
-}
-
-void	OmniEnemy::render(WINDOW *screen)
-{
-	mvwprintw(screen, y, x, "%s", display.c_str());
-}
-
-void	OmniEnemy::shoot(Game &game)
-{
-	game.newEntity(new BasicProjectile(this->x - 1, this->y, LEFT));
-	game.newEntity(new BasicProjectile(this->x + 1, this->y, RIGHT));
-	game.newEntity(new BasicProjectile(this->x, this->y - 1, UP));
-	game.newEntity(new BasicProjectile(this->x, this->y + 1, DOWN));
-}
-
-void	OmniEnemy::update(Game &game)
-{
-	if (frame % 20 == 0)
-		x--;
-	else if (rand() % 15 == 0)
-		shoot(game);
-	if (this->check_outbound(game) || this->check_collision(game))
-		this->nb_lives = 0;
-	frame++;
-}
-#include "Game.hpp"
-#include <sys/time.h>
-#include <csignal>
-#include "BasicEnemy.hpp"
-
-extern sig_atomic_t g_sig;
-
-int    delta_time(struct timeval *time, int threshold)
-{
-    int                delta;
-    struct timeval    new_time;
-
-    if (gettimeofday(&new_time, NULL) == -1)
-        exit(1);
-    if (time->tv_usec < new_time.tv_usec)
-        delta = new_time.tv_usec - time->tv_usec;
-    else
-        delta = 1000000 + new_time.tv_usec - time->tv_usec;
-    if (delta >= threshold)
-    {
-        time->tv_usec = new_time.tv_usec;
-        return (1);
-    }
-    return (0);
-}
-
-Game::Game(int nLines, int nCols, int startX, int startY) : _nLine(nLines), _nCols(nCols), _startX(startX), _startY(startY), _screen(NULL) {
-	player = new Player(2, 2, 1, "=:@>");
-	this->_allEntities.push_back(player);
-};
-
-Game::Game() : _screen(NULL) {
-	player = new Player(10, 5, 1, "@");
-	this->_allEntities.push_back(player);
-}
-
-void	Game::init() {
-	if (!initscr())
-		throw Game::InitFailedException();
-	this->_screen = newwin( _nLine, _nCols, 0, 0);
-	if (!this->_screen)
-		throw Game::InitFailedException();
-	if (cbreak() == ERR
-		|| curs_set(FALSE) == ERR
-		|| noecho() == ERR 
-		|| nodelay(this->_screen, TRUE) == ERR
-		|| refresh() == ERR
-		|| wrefresh(this->_screen) == ERR
-		|| keypad(this->_screen, true))
-		throw Game::InitFailedException();
-}
-
-Game::~Game() {
-	nocbreak();
-	echo();
-	delwin(this->_screen);
-	endwin();
-	std::list<AEntity*>::iterator lstIt;
-	for (lstIt = this->_allEntities.begin(); lstIt != this->_allEntities.end(); lstIt++) {
-		delete *lstIt;
-	}
-}
-
-void	Game::launch() {
-	struct timeval	time;
-	gettimeofday(&time, NULL);
-	this->newEntity(new BasicEnemy(95, 20, 1, "Y"));
-	// this->newEntity(new OmniEnemy(95, 15, 1, "O"));
-	for (int input = 0; input != 'q' ; input = wgetch(this->_screen)) {
-		if (!delta_time(&time, 16676)) {
-			usleep(1000000/60);
-			continue ;
-		}
-		/*if (g_sig == SIGWINCH) {
-			endwin();
-			clear();
-			wrefresh(this->_screen);
-			g_sig = -1;
-		}
-		if (COLS < this->_nCols || LINES <= this->_nLine) {
-			mvwprintw(this->_screen, LINES / 2, COLS / 2 - 13 / 2, "Win to small");
-			wrefresh(this->_screen);
-			continue;
-		}*/
-		this->player->setIntput(input);
-		this->worldUpdate();
-		this->worldRender();
-	}
-}
-
-void	Game::newEntity(AEntity* element) { 
-	this->_allEntities.push_back(element); 
-}
-
-void	Game::worldRender() {
-	std::list<AEntity*>::iterator	lit;
-
-	werase(this->_screen);
-	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
-	for (lit = this->_allEntities.begin(); lit != this->_allEntities.end(); lit++) {
-		AEntity* curr = *lit;
-		curr->render(this->_screen);
-	}
-	wrefresh(this->_screen);
-}
-
-void	Game::worldUpdate() {
-	AEntity*	curr;
-	std::list<AEntity*>::iterator	lit;
-
-	for (lit = this->_allEntities.begin(); lit != this->_allEntities.end(); lit++) {
-		curr = *lit;
-		curr->update(*this);
-	}
-	this->cleanDead();
-}
-
-WINDOW*	Game::getWin() const {
-	return this->_screen;
-}
-
-const char* Game::InitFailedException::what() const throw() {
-	return "Error during initialisation";
-}
-
-Player	*Game::getPlayer()
-{
-	return (player);
-}
-
-int		Game::getNbCols()
-{
-	return (_nCols);
-}
-
-int		Game::getNbLines()
-{
-	return (_nLine);
-}
-
-void	Game::cleanDead()
-{
-	this->_allEntities.remove_if([](AEntity *e){
-		if (e->getHP() <= 0)
-		{
-			delete e;
-			return (true);
-		}
-		return (false);
-	});
-}
-
-std::list<AEntity*>	Game::getEntities()
-{
-	return (this->_allEntities);
-}
-#include <ncurses.h>
-#include "Player.hpp"
-#include "Game.hpp"
-Player::Player(int x, int y, int nb_lives, string display) : AEntity(x, y, nb_lives, display) {
-	this->input = 0;
-	this->id = PLAYER;	
-}
-
-void	Player::render(WINDOW *screen)
-{
-	mvwprintw(screen, y, x, "%s", display.c_str());
-}
-
-void	Player::shoot(Game& game) {
-	BasicBullet*	bullet;
-
-	bullet = new BasicBullet(this->x + 1, this->y, RIGHT);
-	game.newEntity(bullet);
-}
-
-void	Player::update(Game& game) {
-	if (this->handle_input(game)) {
-		this->shoot(game);	
-	}
-	if (this->check_collision(game))
-		this->nb_lives--;
-};
-
-void	Player::setIntput(int c) {
-	this->input = c;
-}
-
-int	Player::handle_input(Game &game)
-{
-	if ((this->input == KEY_UP || this->input == 'w') && y > 1)
-		y--;
-	else if ((this->input == KEY_DOWN || this->input == 's') && y < game.getNbLines() - 2)
-		y++;
-	else if ((this->input == KEY_RIGHT || this->input == 'd') && x < game.getNbCols() - 2)
-		x++;
-	else if ((this->input == KEY_LEFT || this->input == 'a') && x > 1)
-		x--;
-	else if (this->input == ' ')
-		return 1;
-	return 0;
-};
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   Projectile.cpp                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/29 11:08:44 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 09:40:13 by secros           ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-#include <ncurses.h>
-#include "Projectile.hpp"
-#include "Game.hpp"
-
-Projectile::Projectile(int x, int y): Entity(x, y, "-") {
-	this->id = BULLET;
-};
-
-BasicProjectile::BasicProjectile(int x, int y, Direction dir): Projectile(x, y)
-{
-	direction = dir;
-}
-
-void	Projectile::update(Game& game) {
-	(void) game;
-};
-void	Projectile::render(WINDOW *screen) {
-	(void) screen;
-};
-
-void	BasicProjectile::update(Game& game)
-{
-	if (direction == RIGHT)
-		this->x++;
-	else if (direction == LEFT)
-		this->x--;
-	else if (direction == UP)
-		this->y--;
-	else if (direction == DOWN)
-		this->y++;
-	if (this->check_outbound(game))
-		this->nb_lives = 0;
-}
-
-void	BasicProjectile::render(WINDOW* screen) {
-	mvwaddstr(screen, this->y, this->x, "-");
-}
-
-void	BasicProjectile::shoot(Game& game) {
-	(void) game;
-}

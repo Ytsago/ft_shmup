@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:34:06 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 10:44:54 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/30 14:37:58 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ class Player: public AEntity {
 		void	shoot(Game& game);
 		void	update(Game& game);
 		void	render(WINDOW *screen);
+		void	collide(Game& game);
 
 		int		handle_input(Game &game);
 		void	setIntput(int c);

@@ -28,12 +28,12 @@ int    delta_time(struct timeval *time, int threshold)
 
 Game::Game(int nLines, int nCols, int startX, int startY) : _nLine(nLines), _nCols(nCols), _startX(startX), _startY(startY), _screen(NULL) {
 	player = new Player(2, 2, 3, "=:@>");
-	this->_allEntities.push_back(player);
+	this->_friends.push_back(player);
 };
 
 Game::Game() : _screen(NULL) {
 	player = new Player(10, 5, 1, "@");
-	this->_allEntities.push_back(player);
+	this->_friends.push_back(player);
 }
 
 void	Game::init() {
@@ -60,7 +60,10 @@ Game::~Game() {
 	delwin(this->_screen);
 	endwin();
 	std::list<AEntity*>::iterator lstIt;
-	for (lstIt = this->_allEntities.begin(); lstIt != this->_allEntities.end(); lstIt++) {
+	for (lstIt = this->_foes.begin(); lstIt != this->_foes.end(); lstIt++) {
+		delete *lstIt;
+	}
+	for (lstIt = this->_friends.begin(); lstIt != this->_friends.end(); lstIt++) {
 		delete *lstIt;
 	}
 }
@@ -69,49 +72,54 @@ void	Game::launch() {
 	struct timeval	time, start, now;
 	gettimeofday(&time, NULL);
 	gettimeofday(&start, NULL);
-	this->newEntity(new BasicEnemy(95, 20, 1, "Y"));
 	for (int input = 0; input != 'q' && this->player->getHP() ; input = wgetch(this->_screen)) {
 		if (!delta_time(&time, 16676)) {
 			usleep(1000000/60);
 			continue ;
 		}
-		/*if (g_sig == SIGWINCH) {
-			endwin();
-			clear();
-			wrefresh(this->_screen);
-			g_sig = -1;
-		}
-		if (COLS < this->_nCols || LINES <= this->_nLine) {
-			mvwprintw(this->_screen, LINES / 2, COLS / 2 - 13 / 2, "Win to small");
-			wrefresh(this->_screen);
-			continue;
-		}*/
 		gettimeofday(&now, NULL);
 		this->_elapsed_time = now.tv_sec - start.tv_sec;
 		if (this->_frame % this->computeDif() == 0)
 		{
-			this->newEntity(new BasicEnemy(this->_nCols - 2, 1 + rand() % (this->_nLine - 2), 1, "Y"));
+			this->newEntity(new BasicEnemy(this->_nCols - 2, 1 + rand() % (this->_nLine - 2), 1, "Y"), ENEMY);
 		}
 		this->player->setIntput(input);
 		this->worldUpdate();
+		this->worldCollide();
 		this->worldRender();
 		this->_frame++;
 	}
 }
 
-void	Game::newEntity(AEntity* element) { 
-	this->_allEntities.push_back(element); 
+void	Game::newEntity(AEntity* element, e_type type) { 
+	if (type == ENEMY)
+		this->_foes.push_back(element);
+	else
+		this->_friends.push_back(element);
+}
+
+std::list<AEntity*>&	Game::getFriends() {
+	return this->_friends;
+}
+
+std::list<AEntity*>&	Game::getFoes() {
+	return this->_foes;
 }
 
 void	Game::worldRender() {
 	std::list<AEntity*>::iterator	lit;
+	AEntity*	curr;
 
 	werase(this->_screen);
 	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
 	mvwprintw(this->_screen, 0, 5, " time : %02ld: %02ld - score : %u - HP : %d ",
 		   _elapsed_time / 60, _elapsed_time % 60, this->_score, this->player->getHP());
-	for (lit = this->_allEntities.begin(); lit != this->_allEntities.end(); lit++) {
-		AEntity* curr = *lit;
+	for (lit = this->_friends.begin(); lit != this->_friends.end(); lit++) {
+		curr = *lit;
+		curr->render(this->_screen);
+	}
+	for (lit = this->_foes.begin(); lit != this->_foes.end(); lit++) {
+		curr = *lit;
 		curr->render(this->_screen);
 	}
 	wrefresh(this->_screen);
@@ -121,9 +129,28 @@ void	Game::worldUpdate() {
 	AEntity*	curr;
 	std::list<AEntity*>::iterator	lit;
 
-	for (lit = this->_allEntities.begin(); lit != this->_allEntities.end(); lit++) {
+	for (lit = this->_friends.begin(); lit != this->_friends.end(); lit++) {
 		curr = *lit;
 		curr->update(*this);
+	}
+	for (lit = this->_foes.begin(); lit != this->_foes.end(); lit++) {
+		curr = *lit;
+		curr->update(*this);
+	}
+	this->cleanDead();
+}
+
+void	Game::worldCollide() {
+	AEntity*	curr;
+	std::list<AEntity*>::iterator	lit;
+
+	for (lit = this->_friends.begin(); lit != this->_friends.end(); lit++) {
+		curr = *lit;
+		curr->collide(*this);
+	}
+	for (lit = this->_foes.begin(); lit != this->_foes.end(); lit++) {
+		curr = *lit;
+		curr->collide(*this);
 	}
 	this->cleanDead();
 }
@@ -153,7 +180,7 @@ int		Game::getNbLines()
 
 void	Game::cleanDead()
 {
-	this->_allEntities.remove_if([](AEntity *e){
+	this->_friends.remove_if([](AEntity *e){
 		if (e->getHP() <= 0)
 		{
 			delete e;
@@ -161,11 +188,14 @@ void	Game::cleanDead()
 		}
 		return (false);
 	});
-}
-
-std::list<AEntity*>	Game::getEntities()
-{
-	return (this->_allEntities);
+	this->_foes.remove_if([](AEntity *e){
+		if (e->getHP() <= 0)
+		{
+			delete e;
+			return (true);
+		}
+		return (false);
+	});
 }
 
 int Game::computeDif() {

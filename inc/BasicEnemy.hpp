@@ -14,6 +14,7 @@ class BasicEnemy : public AEnemy {
 		void	render(WINDOW *screen);
 		void	update(Game &game);
 		void	shoot(Game &game);
+		void	collide(Game& game);
 
 	private:
 		const static char constexpr SPRITE[] = "Y";

@@ -16,22 +16,30 @@ BasicEnemy::BasicEnemy(int x, int y) : AEnemy(x, y, LIVES, SPRITE) {
 
 void	BasicEnemy::render(WINDOW *screen)
 {
-	mvwprintw(screen, y, x, "%s", display.c_str());
+	mvwaddstr(screen, y, x, display.c_str());
 }
 
 void	BasicEnemy::shoot(Game &game)
 {
-	game.newEntity(new BasicBullet(this->x - 1, this->y, LEFT));
+	BasicBullet*	bullet = new BasicBullet(this->x - 1, this->y, LEFT);
+
+	bullet->setShooter(ENEMY);
+	game.newEntity(bullet, ENEMY);
+}
+
+void	BasicEnemy::collide(Game& game) {
+	if (this->check_collision(game) || this->check_outbound(game))
+		this->nb_lives--;
 }
 
 void	BasicEnemy::update(Game &game)
 {
+	if (this->nb_lives == 0)
+		return ;
 	if (frame % 20 == 0)
 		x--;
 	else if (rand() % 20 == 19)
 		shoot(game);
-	if (this->check_outbound(game) || this->check_collision(game))
-		this->nb_lives = 0;
 	frame++;
 }
 

@@ -23,10 +23,25 @@ void	OmniEnemy::render(WINDOW *screen)
 
 void	OmniEnemy::shoot(Game &game)
 {
-	game.newEntity(new BasicBullet(this->x - 1, this->y, LEFT));
-	game.newEntity(new BasicBullet(this->x + 1, this->y, RIGHT));
-	game.newEntity(new BasicBullet(this->x, this->y - 1, UP));
-	game.newEntity(new BasicBullet(this->x, this->y + 1, DOWN));
+	BasicBullet*	leftBullet = new BasicBullet(this->x - 1, this->y, LEFT);
+	BasicBullet*	rightBullet = new BasicBullet(this->x + 1, this->y, LEFT);
+	BasicBullet*	upBullet = new BasicBullet(this->x, this->y - 1, LEFT);
+	BasicBullet*	downBullet = new BasicBullet(this->x, this->y + 1, LEFT);
+
+	leftBullet->setShooter(ENEMY);
+	rightBullet->setShooter(ENEMY);
+	upBullet->setShooter(ENEMY);
+	downBullet->setShooter(ENEMY);
+
+	game.newEntity(leftBullet, ENEMY);
+	game.newEntity(rightBullet, ENEMY);
+	game.newEntity(upBullet, ENEMY);
+	game.newEntity(downBullet, ENEMY);
+}
+
+void	OmniEnemy::collide(Game& game) {
+	if (this->check_collision(game) || this->check_outbound(game))
+		this->nb_lives--;
 }
 
 void	OmniEnemy::update(Game &game)
@@ -35,8 +50,6 @@ void	OmniEnemy::update(Game &game)
 		x--;
 	else if (rand() % 15 == 0)
 		shoot(game);
-	if (this->check_outbound(game) || this->check_collision(game))
-		this->nb_lives = 0;
 	frame++;
 }
 

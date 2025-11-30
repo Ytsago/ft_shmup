@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:25:29 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 10:21:52 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/30 14:23:02 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,13 +74,31 @@ bool	AEntity::check_outbound(Game &game)
 
 bool	AEntity::check_collision(Game &game)
 {
-	int	occ;
+	std::list<AEntity*>	lst;
+	
+	switch (this->id) {
+		case NONE:
+			return false;
+			break;
+		case PLAYER:
+			lst = game.getFoes();
+			break;
+		case ENEMY:
+			lst = game.getFriends();
+			break;
+		case BULLET:
+			ABullet*	bullet = dynamic_cast<ABullet*>(this);
+			if (bullet->getType() == ENEMY)
+				lst = game.getFriends();
+			else
+				lst = game.getFoes();
+			break;
+	}
 
-	occ = 0;
-	for (auto *e : game.getEntities()) {
+	for (auto *e : lst) {
+		if (e->id == BULLET && this->id == BULLET)
+			continue;
 		if (this->x == e->x && this->y == e->y)
-			occ++;
-		if (occ == 2)
 			return (true);
 	}
 	return (false);

@@ -9,9 +9,11 @@ class OmniEnemy : public AEnemy {
 		OmniEnemy(int x, int y, int nbLives, std::string display);
 		OmniEnemy(int x, int y ,int nbLives);
 		OmniEnemy(int x, int y);
+
 		void	render(WINDOW *screen);
 		void	update(Game &game);
 		void	shoot(Game &game);
+		void	collide(Game& game);
 
 	private:
 		const static char constexpr SPRITE[] = "O";

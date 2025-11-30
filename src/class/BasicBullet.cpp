@@ -13,6 +13,7 @@ BasicBullet::BasicBullet(int x, int y, Direction dir, string display) : ABullet(
 void	BasicBullet::update(Game& game)
 {
 	Direction direction = this->getDir();
+	(void) game;
 
 	if (direction == RIGHT)
 		this->x++;
@@ -22,8 +23,11 @@ void	BasicBullet::update(Game& game)
 		this->y--;
 	else if (direction == DOWN)
 		this->y++;
-	if (this->check_outbound(game))
-		this->nb_lives = 0;
+}
+
+void	BasicBullet::collide(Game& game) {
+	if (this->check_collision(game) || this->check_outbound(game))
+		this->nb_lives--;
 }
 
 void	BasicBullet::render(WINDOW* screen) {
