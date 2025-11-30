@@ -14,6 +14,9 @@ void	BasicBullet::update(Game& game)
 {
 	Direction direction = this->getDir();
 
+	frame++;
+	if (frame % 2 == 1)
+		return ;
 	if (direction == RIGHT)
 		this->x++;
 	else if (direction == LEFT)
