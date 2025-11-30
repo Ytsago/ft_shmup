@@ -47,8 +47,7 @@ public:
 		WINDOW*					_screen;
 		Player					*player;
 		long					_elapsed_time;
-		unsigned				_score;
+		int						_score;
 		unsigned long			_frame;
 };
 #endif
-
