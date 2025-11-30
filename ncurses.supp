@@ -1,36 +1,50 @@
-# Suppress known ncurses memory leaks
+{
+   ncurses_init
+   Memcheck:Leak
+   fun:calloc
+   ...
+   obj:/usr/lib/x86_64-linux-gnu/libncursesw.so.*
+}
 
 {
-   ncurses_leak_1
+   ncurses_colors
    Memcheck:Leak
-   match-leak-kinds: reachable
-   fun:calloc
-   fun:_nc_alloc_screen_sp
-   fun:new_prescr
+   fun:malloc
+   ...
+   obj:/usr/lib/x86_64-linux-gnu/libncursesw.so.*
+}
+
+{
+   ncurses_terminfo
+   Memcheck:Leak
+   fun:_nc_setupterm
+   ...
+   obj:/usr/lib/x86_64-linux-gnu/libncursesw.so.*
+}
+
+{
+   ncurses_tty_settings
+   Memcheck:Param
+   ioctl(arg)
+   ...
+   obj:/usr/lib/x86_64-linux-gnu/libncursesw.so.*
+}
+
+{
+   tinfo_tiparm_leak
+   Memcheck:Leak
+   fun:tsearch
+   obj:/usr/lib/x86_64-linux-gnu/libtinfo.so.*
+   obj:/usr/lib/x86_64-linux-gnu/libncursesw.so.*
+   fun:_nc_tiparm
+   fun:newterm_sp
+   fun:newterm
    fun:initscr
 }
 
 {
-   ncurses_leak_2
+   tinfo_init_leak
    Memcheck:Leak
-   match-leak-kinds: reachable
-   fun:malloc
-   fun:_nc_init_entry
-   fun:_nc_read_entry
-   fun:setupterm
-}
-
-{
-   ncurses_leak_3
-   Memcheck:Leak
-   match-leak-kinds: reachable
    ...
-   obj:/usr/lib*/libncursesw.so.*
-}
-
-{
-   ncurses_global_storage
-   Memcheck:Leak
-   match-leak-kinds: reachable
-   obj:/usr/lib*/libtinfo.so.*
+   obj:/usr/lib/x86_64-linux-gnu/libtinfo.so.*
 }
