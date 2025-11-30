@@ -43,7 +43,7 @@ void Game::resizeWindow() {
     resizeterm(0,0);
     clear();
     refresh();
-    
+
     if (this->_screen) {
         delwin(this->_screen);
     }
@@ -69,7 +69,7 @@ void	Game::init() {
 	this->_frame = 0;
 	start_color();
 	init_pair(1, COLOR_MAGENTA, COLOR_BLACK);
-	init_pair(2, COLOR_RED, COLOR_BLACK);
+	init_pair(2, COLOR_WHITE, COLOR_BLACK);
 	attron(COLOR_PAIR(2));
 	clear();
 	refresh();
@@ -172,7 +172,7 @@ void	Game::worldRender() {
 	box(this->_screen, ACS_VLINE, ACS_HLINE);
 	mvwprintw(this->_screen, 0, 5, " time : %02ld: %02ld - score : %u - HP : %d ",
 		   _elapsed_time / 60, _elapsed_time % 60, this->_score, this->player->getHP());
-	mvwprintw(this->_screen, 0, 0, "%s", this->player->getWeaponName().c_str());
+	mvwprintw(this->_screen, this->_nLine - 1, 5, "%s", this->player->getWeaponName().c_str());
 	renderBackground(this->_screen, this->_nCols, this->_nLine);
 	wattron(this->_screen, COLOR_PAIR(2));
 	for (lit = this->_friends.begin(); lit != this->_friends.end(); lit++) {

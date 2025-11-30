@@ -25,6 +25,14 @@ void	Player::shoot(Game& game) {
 
 void	Player::update(Game& game) {
 	frame++;
+	if (this->weapon == AUTO)
+	{
+		this->full_act++;
+		if (this->full_act > 120)
+			this->weapon = BASIC;
+	}
+	else
+		this->full_act = 0;
 	if (this->handle_input(game) && (this->frame - this->last_shoot > 30 || this->weapon == AUTO)) {
 		this->shoot(game);	
 	}

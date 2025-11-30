@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:34:06 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 17:01:02 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/30 17:16:47 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ class Player: public AEntity {
 		int		input;
 		long	last_shoot;
 		Weapon	weapon;
+		long	full_act;
 };
 
 #endif
