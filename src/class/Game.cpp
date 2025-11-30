@@ -7,7 +7,6 @@
 #include "OmniEnemy.hpp"
 #include <cstring>
 #include "FastEnemy.hpp"
-#include <stdexcept>
 
 extern sig_atomic_t g_sig;
 
@@ -49,6 +48,10 @@ void Game::resizeWindow() {
         delwin(this->_screen);
     }
     this->_screen = subwin(stdscr, this->_nLine, this->_nCols, (LINES - this->_nLine) / 2, (COLS - this->_nCols) / 2);
+    if (!this->_screen)
+    	return ;
+    nodelay(this->_screen, TRUE);
+    keypad(this->_screen, TRUE);
 }
 void	Game::init() {
 	if (!initscr())
@@ -69,7 +72,6 @@ void	Game::init() {
 	start_color();
 	init_pair(1, COLOR_MAGENTA, COLOR_BLACK);
 	init_pair(2, COLOR_CYAN, COLOR_BLACK);
-	init_pair(3, COLOR_GREEN, COLOR_BLACK);
 	init_pair(4, COLOR_WHITE, COLOR_BLACK);
 	attron(COLOR_PAIR(2));
 	clear();
