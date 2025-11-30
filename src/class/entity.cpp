@@ -6,11 +6,12 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:25:29 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 16:31:36 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/30 08:35:00 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "entity.hpp"
+#include "Game.hpp"
 
 Entity::Entity(int x, int y, string display)
 {
@@ -46,4 +47,19 @@ Entity::Entity()
 	this->display = "NULL";
 	this->nb_lives = 1;
 	this->frame = 0;
+}
+
+int	Entity::getHP()
+{
+	return (this->nb_lives);
+}
+
+bool	Entity::check_outbound(Game &game)
+{
+	if (this->y < 1
+		|| this->y > game.getNbLines() - 1
+		|| this->x < 1
+		|| this->x > game.getNbCols() - 1)
+		return (true);
+	return (false);
 }

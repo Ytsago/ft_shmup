@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 11:08:44 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 17:15:27 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/30 08:37:10 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,8 @@ void	BasicProjectile::update(Game& game)
 		this->y--;
 	else if (direction == DOWN)
 		this->y++;
-	(void) game;
+	if (this->check_outbound(game))
+		this->nb_lives = 0;
 }
 
 void	BasicProjectile::render(WINDOW* screen) {

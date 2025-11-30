@@ -114,7 +114,7 @@ void	Game::worldUpdate() {
 		curr = *lit;
 		curr->update(*this);
 	}
-
+	this->cleanDead();
 }
 
 WINDOW*	Game::getWin() const {
@@ -138,4 +138,11 @@ int		Game::getNbCols()
 int		Game::getNbLines()
 {
 	return (_nLine);
+}
+
+void	Game::cleanDead()
+{
+	this->_allEntities.remove_if([](Entity *e){
+        return e->getHP() <= 0;
+    });
 }

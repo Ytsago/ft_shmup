@@ -26,6 +26,7 @@ class Game {
 		Player	*getPlayer();
 		int		getNbCols();
 		int		getNbLines();
+		void	cleanDead();
 
 	private:
 		int _nLine;
