@@ -3,11 +3,13 @@
 #include "Game.hpp"
 #include "BasicBullet.hpp"
 #include "FragBullet.hpp"
+#include "ShieldBullet.hpp"
 
 Player::Player(int x, int y, int nb_lives, string display) : AEntity(x, y, nb_lives, display) {
 	this->input = 0;
 	this->id = PLAYER;	
 	this->weapon = BASIC;
+	this->last_shoot = 0;
 }
 
 void	Player::render(WINDOW *screen)
@@ -20,8 +22,11 @@ void	Player::shoot(Game& game) {
 
 	if (this->weapon == FRAG)
 		bullet = new FragBullet(this->x + 1, this->y, RIGHT);
+	else if (this->weapon == SHIELD)
+		bullet = new ShieldBullet(this->x + 1, this->y, RIGHT);
 	else
 		bullet = new BasicBullet(this->x + 1, this->y, RIGHT);
+
 	bullet->setShooter(PLAYER);
 	game.newEntity(bullet, PLAYER);
 	this->last_shoot = this->frame;
@@ -39,6 +44,12 @@ void	Player::update(Game& game) {
 		this->full_act = 0;
 		if (this->handle_input(game) && this->frame - this->last_shoot > 45) 
 			this->shoot(game);	
+		return ;
+	}
+	else if (this->weapon == SHIELD) {
+		this->full_act = 0;
+		if (this->handle_input(game) && this->frame - this->last_shoot > 60)
+			this->shoot(game);
 		return ;
 	}
 	else
@@ -64,25 +75,25 @@ int	Player::handle_input(Game &game)
 	{
 		y--;
 		this->dir = UP;
-		this->display = "^";
+		// this->display = "^";
 	}
 	else if ((this->input == KEY_DOWN || this->input == 's') && y < game.getNbLines() - 2)
 	{
 		y++;
 		this->dir = DOWN;
-		this->display = "f";
+		// this->display = "v";
 	}
 	else if ((this->input == KEY_RIGHT || this->input == 'd') && x < 10)
 	{
 		x++;
 		this->dir = RIGHT;
-		this->display = ">";
+		// this->display = ">";
 	}
 	else if ((this->input == KEY_LEFT || this->input == 'a') && x > 1)
 	{
 		x--;
 		this->dir = LEFT;
-		this->display = "<";
+		// this->display = "<";
 	}
 	else if (this->input == ' ')
 		return 1;
@@ -101,6 +112,8 @@ string	Player::getWeaponName()
 			return ("Full Auto");
 		case (FRAG):
 			return ("Frag Gun");
+		case (SHIELD):
+			return ("Shield Gun");
 		case (WEAPON_COUNT):
 			return ("NON");
 	}

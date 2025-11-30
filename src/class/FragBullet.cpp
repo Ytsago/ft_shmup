@@ -11,7 +11,7 @@ FragBullet::~FragBullet() {
 }
 
 void	FragBullet::update(Game& game) {
-	if (this->frame >= 120) {
+	if (this->frame >= 160) {
 		this->shoot(game);
 		this->nb_lives = 0;
 	}

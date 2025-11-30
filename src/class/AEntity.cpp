@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:25:29 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 16:02:01 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/30 20:42:52 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,4 +103,16 @@ bool	AEntity::check_collision(Game &game)
 			return (true);
 	}
 	return (false);
+}
+
+const int&			AEntity::getX() const {
+	return this->x;
+}
+
+const int&			AEntity::getY() const {
+	return this->y;
+}
+
+const e_type&	AEntity::getId() const {
+	return this->id;
 }

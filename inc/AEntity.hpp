@@ -36,10 +36,14 @@ public:
 	virtual	void	shoot(Game &game) = 0;
 	virtual void	collide(Game& game) = 0;
 
-	int				getHP();
+	int					getHP();
 	const std::string&	getSprite() const;
-	bool			check_outbound(Game &game);
-	bool			check_collision(Game& game);
+	bool				check_outbound(Game &game);
+	bool				check_collision(Game& game);
+
+	const e_type&		getId() const ;
+	const int&			getX() const;
+	const int&			getY() const;
 };
 
 #endif

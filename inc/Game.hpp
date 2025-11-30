@@ -40,6 +40,7 @@ public:
 		
 
 	private:
+		unsigned				_difficulty;
 		int						_nLine;
 		int						_nCols;
 		int						_startX;

@@ -32,11 +32,13 @@ int    delta_time(struct timeval *time, int threshold)
 Game::Game(int nLines, int nCols, int startX, int startY) : _nLine(nLines), _nCols(nCols), _startX(startX), _startY(startY), _screen(NULL) {
 	player = new Player(2, 2, 3, ">");
 	this->_friends.push_back(player);
+	this->_difficulty = 0;
 };
 
 Game::Game() : _screen(NULL) {
 	player = new Player(10, 5, 1, "@");
 	this->_friends.push_back(player);
+	this->_difficulty = 0;
 }
 void Game::resizeWindow() {
     endwin();
@@ -119,9 +121,13 @@ void	Game::launch() {
 			this->genNewEnemy();
 		this->player->setIntput(input);
 		this->worldUpdate();
-		this->worldCollide();
 		this->worldRender();
 		this->_frame++;
+		if (input == '=')
+			this->_difficulty++;
+		else if (input == '-')
+			this->_difficulty--;
+		input = 0;
 	}
 	werase(this->_screen);
 	wrefresh(this->_screen);
@@ -174,8 +180,8 @@ void	Game::worldRender() {
 
 	werase(this->_screen);
 	box(this->_screen, ACS_VLINE, ACS_HLINE);
-	mvwprintw(this->_screen, 0, 5, " time : %02ld: %02ld - score : %i - HP : %d ",
-		   _elapsed_time / 60, _elapsed_time % 60, this->_score, this->player->getHP());
+	mvwprintw(this->_screen, 0, 5, " time : %02ld: %02ld - score : %i - HP : %d difficulty : %u ",
+		   _elapsed_time / 60, _elapsed_time % 60, this->_score, this->player->getHP(), this->_difficulty);
 	mvwprintw(this->_screen, this->_nLine - 1, 5, "%s", this->player->getWeaponName().c_str());
 	renderBackground(this->_screen, this->_nCols, this->_nLine);
 	wattron(this->_screen, COLOR_PAIR(4));
@@ -201,10 +207,12 @@ void	Game::worldUpdate() {
 		curr = *lit;
 		curr->update(*this);
 	}
+	this->worldCollide();
 	for (lit = this->_foes.begin(); lit != this->_foes.end(); lit++) {
 		curr = *lit;
 		curr->update(*this);
 	}
+	this->worldCollide();
 	this->cleanDead();
 }
 
@@ -267,7 +275,7 @@ void	Game::cleanDead()
 }
 
 int Game::computeDif() {
-    return 1 + (365.0 / (1.0 + std::exp(0.005 * (this->_elapsed_time - 300.0))));
+    return 5 + (365.0 / (1.0 + std::exp(0.005 * (this->_elapsed_time * this->_difficulty - 300.0))));
 }
 
 void	Game::genNewEnemy()
@@ -280,28 +288,28 @@ void	Game::genNewEnemy()
 	tmp = rand() % 100;
 	if (dif >= 200)
 	{
-		if (tmp < 30)
-			this->newEntity(new OmniEnemy(x, y), ENEMY);
-		else if (tmp < 35)
+		if (tmp < 10)
 			this->newEntity(new FastEnemy(x, y), ENEMY);
+		else if (tmp < 30)
+			this->newEntity(new OmniEnemy(x, y), ENEMY);
 		else
 			this->newEntity(new BasicEnemy(x, y), ENEMY);
 	}
 	else if (dif >= 100)
 	{
-		if (tmp < 45)
-			this->newEntity(new OmniEnemy(x, y), ENEMY);
-		else if (tmp < 55)
+		if (tmp < 15)
 			this->newEntity(new FastEnemy(x, y), ENEMY);
+		else if (tmp < 50)
+			this->newEntity(new OmniEnemy(x, y), ENEMY);
 		else
 			this->newEntity(new BasicEnemy(x, y), ENEMY);
 	}
 	else
 	{
-		if (tmp < 60)
-			this->newEntity(new OmniEnemy(x, y), ENEMY);
-		else if (tmp < 80)
+		if (tmp < 30)
 			this->newEntity(new FastEnemy(x, y), ENEMY);
+		else if (tmp < 80)
+			this->newEntity(new OmniEnemy(x, y), ENEMY);
 		else
 			this->newEntity(new BasicEnemy(x, y), ENEMY);
 	}
