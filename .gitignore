@@ -4,3 +4,4 @@ compile_commands.json
 .Obj/*
 .compile_flags.txt
 ft_shmup
+log
