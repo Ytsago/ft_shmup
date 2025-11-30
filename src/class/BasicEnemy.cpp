@@ -30,6 +30,10 @@ void	BasicEnemy::shoot(Game &game)
 void	BasicEnemy::collide(Game& game) {
 	if (this->check_collision(game) || this->check_outbound(game))
 		this->nb_lives--;
+	if (this->check_outbound(game))
+		game.addToScore(-50);
+	else if (this->check_collision(game))
+		game.addToScore(100);
 }
 
 void	BasicEnemy::update(Game &game)

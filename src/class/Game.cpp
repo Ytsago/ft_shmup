@@ -219,22 +219,27 @@ void	Game::genNewEnemy()
 	if (dif >= 200)
 	{
 		if (tmp < 30)
-			this->newEntity(new OmniEnemy(x, y, 1, "O"), ENEMY);
+			this->newEntity(new OmniEnemy(x, y), ENEMY);
 		else
-			this->newEntity(new BasicEnemy(x, y, 1, "Y"), ENEMY);
+			this->newEntity(new BasicEnemy(x, y), ENEMY);
 	}
 	else if (dif >= 100)
 	{
 		if (tmp < 50)
-			this->newEntity(new OmniEnemy(x, y, 1, "O"), ENEMY);
+			this->newEntity(new OmniEnemy(x, y), ENEMY);
 		else
-			this->newEntity(new BasicEnemy(x, y, 1, "Y"), ENEMY);
+			this->newEntity(new BasicEnemy(x, y), ENEMY);
 	}
 	else
 	{
 		if (tmp < 70)
-			this->newEntity(new OmniEnemy(x, y, 1, "O"), ENEMY);
+			this->newEntity(new OmniEnemy(x, y), ENEMY);
 		else
-			this->newEntity(new BasicEnemy(x, y, 1, "Y"), ENEMY);
+			this->newEntity(new BasicEnemy(x, y), ENEMY);
 	}
+}
+
+void	Game::addToScore(int incr)
+{
+	this->_score += incr;
 }

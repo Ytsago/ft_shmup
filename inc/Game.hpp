@@ -34,6 +34,7 @@ public:
 		int						computeDif();
 		std::list<AEntity*>&	getFriends();
 		std::list<AEntity*>&	getFoes();
+		void					addToScore(int incr);
 		
 
 	private:
