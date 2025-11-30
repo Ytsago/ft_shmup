@@ -30,7 +30,7 @@ int    delta_time(struct timeval *time, int threshold)
 }
 
 Game::Game(int nLines, int nCols, int startX, int startY) : _nLine(nLines), _nCols(nCols), _startX(startX), _startY(startY), _screen(NULL) {
-	player = new Player(2, 2, 3, "=:@>");
+	player = new Player(2, 2, 3, ">");
 	this->_friends.push_back(player);
 };
 
