@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:25:29 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 08:35:00 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/30 09:29:23 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,5 +61,19 @@ bool	Entity::check_outbound(Game &game)
 		|| this->x < 1
 		|| this->x > game.getNbCols() - 1)
 		return (true);
+	return (false);
+}
+
+bool	Entity::check_collision(Game &game)
+{
+	int	occ;
+
+	occ = 0;
+	for (auto *e : game.getEntities()) {
+		if (this->x == e->x && this->y == e->y)
+			occ++;
+		if (occ == 2)
+			return (true);
+	}
 	return (false);
 }

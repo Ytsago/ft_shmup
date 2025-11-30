@@ -27,6 +27,8 @@ class Game {
 		int		getNbCols();
 		int		getNbLines();
 		void	cleanDead();
+		std::list<Entity*>	getEntities();
+		
 
 	private:
 		int _nLine;

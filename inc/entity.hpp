@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:23:28 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 08:32:57 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/30 09:04:27 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ public:
 	virtual ~Entity() {};
 	int				getHP();
 	bool			check_outbound(Game &game);
+	bool			check_collision(Game &game);
 };
 
 #endif
