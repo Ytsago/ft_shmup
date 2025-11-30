@@ -8,6 +8,7 @@ class BasicEnemy : public AEnemy {
 	public:
 		BasicEnemy(int x, int y, int nbLives, string display);
 		BasicEnemy(int x, int y, int nbLives);
+		BasicEnemy(int x, int y);
 		~BasicEnemy();
 
 		void	render(WINDOW *screen);
@@ -15,6 +16,8 @@ class BasicEnemy : public AEnemy {
 		void	shoot(Game &game);
 
 	private:
+		const static char constexpr SPRITE[] = "Y";
+		const static int			LIVES = 1;
 
 };
 #endif

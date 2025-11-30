@@ -1,12 +1,18 @@
 #include "BasicEnemy.hpp"
 #include "Game.hpp"
 
+const char constexpr BasicEnemy::SPRITE[];
+
 BasicEnemy::BasicEnemy(int x, int y, int nbLives, std::string display) : AEnemy(x, y, nbLives, display) {
 }
 
-BasicEnemy::BasicEnemy(int x, int y, int nbLives) : AEnemy(x, y, nbLives, "Y") {
+BasicEnemy::BasicEnemy(int x, int y, int nbLives) : AEnemy(x, y, nbLives, SPRITE) {
 
 };
+
+BasicEnemy::BasicEnemy(int x, int y) : AEnemy(x, y, LIVES, SPRITE) {
+
+}
 
 void	BasicEnemy::render(WINDOW *screen)
 {

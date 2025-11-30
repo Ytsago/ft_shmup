@@ -18,9 +18,9 @@ OBJDIR = .Obj/
 
 MAIN =	main.cpp
 
-CLASS = Game.cpp Player.cpp AEntity.cpp ABullet.cpp AEnemy.cpp BasicBullet.cpp BasicEnemy.cpp
+CLASS = Game.cpp Player.cpp AEntity.cpp ABullet.cpp AEnemy.cpp BasicBullet.cpp BasicEnemy.cpp OmniEnemy.cpp
 
-INC = Game.hpp Player.hpp AEntity.hpp ABullet.hpp AEnemy.hpp BasicProjectile.hpp BasicEnemy.hpp
+INC = Game.hpp Player.hpp AEntity.hpp ABullet.hpp AEnemy.hpp BasicProjectile.hpp BasicEnemy.hpp OmniEnemy.hpp
 
 # -----------SRCS-----------#
 

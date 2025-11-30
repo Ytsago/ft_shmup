@@ -2,6 +2,7 @@
 #include <sys/time.h>
 #include <csignal>
 #include "BasicEnemy.hpp"
+#include "OmniEnemy.hpp"
 
 extern sig_atomic_t g_sig;
 
@@ -67,7 +68,7 @@ void	Game::launch() {
 	gettimeofday(&time, NULL);
 	gettimeofday(&start, NULL);
 	this->newEntity(new BasicEnemy(95, 20, 1, "Y"));
-	// this->newEntity(new OmniEnemy(95, 15, 1, "O"));
+	this->newEntity(new OmniEnemy(95, 15, 1, "O"));
 	for (int input = 0; input != 'q' ; input = wgetch(this->_screen)) {
 		if (!delta_time(&time, 16676)) {
 			usleep(1000000/60);
