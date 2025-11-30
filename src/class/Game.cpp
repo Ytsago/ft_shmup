@@ -95,6 +95,13 @@ void	Game::launch() {
 		this->worldRender();
 		this->_frame++;
 	}
+	werase(this->_screen);
+	wrefresh(this->_screen);
+	mvwprintw(this->_screen, 1, 1, "GAME OVER");
+	mvwprintw(this->_screen, 2, 1, "Score : %d", this->_score);
+	mvwprintw(this->_screen, 3, 1, "Press 'q' to quit");
+	for (int input = 0; input != 'q' ; input = wgetch(this->_screen)) {
+	}
 }
 
 void	Game::newEntity(AEntity* element) { 
