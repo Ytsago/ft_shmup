@@ -4,6 +4,7 @@
 #include "Enemy.hpp"
 #include <sys/time.h>
 #include <csignal>
+#include <cmath>
 
 extern sig_atomic_t g_sig;
 
@@ -51,6 +52,7 @@ void	Game::init() {
 		|| keypad(this->_screen, true))
 		throw Game::InitFailedException();
 	this->_score = 0;
+	this->_frame = 0;
 }
 
 Game::~Game() {
@@ -69,7 +71,6 @@ void	Game::launch() {
 	gettimeofday(&time, NULL);
 	gettimeofday(&start, NULL);
 	this->newEntity(new BasicEnemy(95, 20, 1, "Y"));
-	this->newEntity(new OmniEnemy(95, 15, 1, "O"));
 	for (int input = 0; input != 'q' && this->player->getHP() ; input = wgetch(this->_screen)) {
 		if (!delta_time(&time, 16676)) {
 			usleep(1000000/60);
@@ -88,9 +89,14 @@ void	Game::launch() {
 		}*/
 		gettimeofday(&now, NULL);
 		this->_elapsed_time = now.tv_sec - start.tv_sec;
+		if (this->_frame % this->computeDif() == 0)
+		{
+			this->newEntity(new BasicEnemy(this->_nCols - 2, 1 + rand() % (this->_nLine - 2), 1, "Y"));
+		}
 		this->player->setIntput(input);
 		this->worldUpdate();
 		this->worldRender();
+		this->_frame++;
 	}
 }
 
@@ -103,7 +109,8 @@ void	Game::worldRender() {
 
 	werase(this->_screen);
 	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
-	mvwprintw(this->_screen, 0, 5, " time : %02ld: %02ld - score : %u - HP : %d ", _elapsed_time / 60, _elapsed_time % 60, this->_score, this->player->getHP());
+	mvwprintw(this->_screen, 0, 5, " time : %02ld: %02ld - score : %u - HP : %d ",
+		   _elapsed_time / 60, _elapsed_time % 60, this->_score, this->player->getHP());
 	for (lit = this->_allEntities.begin(); lit != this->_allEntities.end(); lit++) {
 		Entity* curr = *lit;
 		curr->render(this->_screen);
@@ -160,4 +167,8 @@ void	Game::cleanDead()
 std::list<Entity*>	Game::getEntities()
 {
 	return (this->_allEntities);
+}
+
+int Game::computeDif() {
+    return 1 + (365.0 / (1.0 + std::exp(0.005 * (this->_elapsed_time - 300.0))));
 }

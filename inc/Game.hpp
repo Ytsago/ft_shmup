@@ -28,6 +28,7 @@ class Game {
 		int		getNbLines();
 		void	cleanDead();
 		std::list<Entity*>	getEntities();
+		int					computeDif();
 		
 
 	private:
@@ -40,6 +41,7 @@ class Game {
 		Player					*player;
 		long					_elapsed_time;
 		unsigned				_score;
+		unsigned long			_frame;
 };
 #endif
 
