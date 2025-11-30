@@ -2,6 +2,7 @@
 #include "Player.hpp"
 #include "Game.hpp"
 #include "BasicBullet.hpp"
+#include "FragBullet.hpp"
 
 Player::Player(int x, int y, int nb_lives, string display) : AEntity(x, y, nb_lives, display) {
 	this->input = 0;
@@ -15,25 +16,34 @@ void	Player::render(WINDOW *screen)
 }
 
 void	Player::shoot(Game& game) {
-	BasicBullet*	bullet;
+	ABullet*	bullet;
 
-	bullet = new BasicBullet(this->x + 1, this->y, RIGHT);
+	if (this->weapon == FRAG)
+		bullet = new FragBullet(this->x + 1, this->y, RIGHT);
+	else
+		bullet = new BasicBullet(this->x + 1, this->y, RIGHT);
 	bullet->setShooter(PLAYER);
 	game.newEntity(bullet, PLAYER);
 	this->last_shoot = this->frame;
 }
 
 void	Player::update(Game& game) {
-	frame++;
+	this->frame++;
 	if (this->weapon == AUTO)
 	{
 		this->full_act++;
 		if (this->full_act > 120)
 			this->weapon = BASIC;
 	}
+	else if (this->weapon == FRAG) {
+		this->full_act = 0;
+		if (this->handle_input(game) && this->frame - this->last_shoot > 45) 
+			this->shoot(game);	
+		return ;
+	}
 	else
 		this->full_act = 0;
-	if (this->handle_input(game) && (this->frame - this->last_shoot > 30 || this->weapon == AUTO)) {
+	if (this->handle_input(game) && (this->frame - this->last_shoot > 15 || this->weapon == AUTO)) {
 		this->shoot(game);	
 	}
 };
@@ -73,6 +83,8 @@ string	Player::getWeaponName()
 			return ("Basic");
 		case (AUTO):
 			return ("Full Auto");
+		case (FRAG):
+			return ("Frag Gun");
 		case (WEAPON_COUNT):
 			return ("NON");
 	}
