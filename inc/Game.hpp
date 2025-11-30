@@ -31,13 +31,15 @@ class Game {
 		
 
 	private:
-		int _nLine;
-		int _nCols;
-		int _startX;
-		int _startY;
+		int						_nLine;
+		int						_nCols;
+		int						_startX;
+		int						_startY;
 		std::list<Entity*>		_allEntities;
-		WINDOW*	_screen;
-		Player	*player;
+		WINDOW*					_screen;
+		Player					*player;
+		long					_elapsed_time;
+		unsigned				_score;
 };
 #endif
 

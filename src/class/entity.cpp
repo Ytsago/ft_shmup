@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:25:29 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 09:39:05 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/30 10:21:52 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,9 +61,9 @@ int	Entity::getHP()
 bool	Entity::check_outbound(Game &game)
 {
 	if (this->y < 1
-		|| this->y > game.getNbLines() - 1
+		|| this->y > game.getNbLines() - 2
 		|| this->x < 1
-		|| this->x > game.getNbCols() - 1)
+		|| this->x > game.getNbCols() - 2)
 		return (true);
 	return (false);
 }
