@@ -4,6 +4,7 @@
 #include <cmath>
 #include "BasicEnemy.hpp"
 #include "OmniEnemy.hpp"
+#include <cstring>
 
 extern sig_atomic_t g_sig;
 
@@ -112,14 +113,37 @@ std::list<AEntity*>&	Game::getFoes() {
 	return this->_foes;
 }
 
+const char	PAT[] = ".           *                         *                              ";
+const int	PAT_SIZE = std::strlen(PAT);
+
+void	renderBackground(WINDOW* screen, int col, int row) {
+	static int		offset = 0;
+	static unsigned frame = 0;
+	static unsigned	magic = 808354341;
+
+	start_color();
+	init_pair(1, COLOR_MAGENTA, COLOR_BLACK);
+	wattron(screen, COLOR_PAIR(1));
+	frame++;
+	for (int i = 1; i < col - 1; i++) {
+		for (int j = 1; j < row; j++) {
+			mvwaddch(screen, j, i, PAT[((i + j * magic) + offset) % (PAT_SIZE)]);
+		}
+	}
+	if (frame % 15 == 0)
+			offset++;
+	wattroff(screen, COLOR_PAIR(1));
+}
+
 void	Game::worldRender() {
 	std::list<AEntity*>::iterator	lit;
 	AEntity*	curr;
 
 	werase(this->_screen);
-	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
+	box(this->_screen, ACS_VLINE, ACS_HLINE);
 	mvwprintw(this->_screen, 0, 5, " time : %02ld: %02ld - score : %u - HP : %d ",
 		   _elapsed_time / 60, _elapsed_time % 60, this->_score, this->player->getHP());
+	renderBackground(this->_screen, this->_nCols, this->_nLine);
 	for (lit = this->_friends.begin(); lit != this->_friends.end(); lit++) {
 		curr = *lit;
 		curr->render(this->_screen);
