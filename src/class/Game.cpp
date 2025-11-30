@@ -89,9 +89,7 @@ void	Game::launch() {
 		gettimeofday(&now, NULL);
 		this->_elapsed_time = now.tv_sec - start.tv_sec;
 		if (this->_frame % this->computeDif() == 0)
-		{
-			this->newEntity(new BasicEnemy(this->_nCols - 2, 1 + rand() % (this->_nLine - 2), 1, "Y"));
-		}
+			this->genNewEnemy();
 		this->player->setIntput(input);
 		this->worldUpdate();
 		this->worldRender();
@@ -170,4 +168,35 @@ std::list<AEntity*>	Game::getEntities()
 
 int Game::computeDif() {
     return 1 + (365.0 / (1.0 + std::exp(0.005 * (this->_elapsed_time - 300.0))));
+}
+
+void	Game::genNewEnemy()
+{
+	int	x, y, dif, tmp;
+
+	y = 1 + rand() % (this->_nLine - 2);
+	x = this->_nCols - 2;
+	dif = this->computeDif();
+	tmp = rand() % 100;
+	if (dif >= 200)
+	{
+		if (tmp < 30)
+			this->newEntity(new OmniEnemy(x, y, 1, "O"));
+		else
+			this->newEntity(new BasicEnemy(x, y, 1, "Y"));
+	}
+	else if (dif >= 100)
+	{
+		if (tmp < 50)
+			this->newEntity(new OmniEnemy(x, y, 1, "O"));
+		else
+			this->newEntity(new BasicEnemy(x, y, 1, "Y"));
+	}
+	else
+	{
+		if (tmp < 70)
+			this->newEntity(new OmniEnemy(x, y, 1, "O"));
+		else
+			this->newEntity(new BasicEnemy(x, y, 1, "Y"));
+	}
 }

@@ -33,7 +33,7 @@ void	OmniEnemy::update(Game &game)
 {
 	if (frame % 20 == 0)
 		x--;
-	else if (rand() % 15 == 0)
+	if (frame % 60 == 0)
 		shoot(game);
 	if (this->check_outbound(game) || this->check_collision(game))
 		this->nb_lives = 0;
