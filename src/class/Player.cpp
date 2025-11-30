@@ -6,6 +6,7 @@
 Player::Player(int x, int y, int nb_lives, string display) : AEntity(x, y, nb_lives, display) {
 	this->input = 0;
 	this->id = PLAYER;	
+	this->weapon = BASIC;
 }
 
 void	Player::render(WINDOW *screen)
@@ -24,7 +25,15 @@ void	Player::shoot(Game& game) {
 
 void	Player::update(Game& game) {
 	frame++;
-	if (this->handle_input(game) && this->frame - this->last_shoot > 30) {
+	if (this->weapon == AUTO)
+	{
+		this->full_act++;
+		if (this->full_act > 120)
+			this->weapon = BASIC;
+	}
+	else
+		this->full_act = 0;
+	if (this->handle_input(game) && (this->frame - this->last_shoot > 30 || this->weapon == AUTO)) {
 		this->shoot(game);	
 	}
 };
@@ -45,11 +54,26 @@ int	Player::handle_input(Game &game)
 		y--;
 	else if ((this->input == KEY_DOWN || this->input == 's') && y < game.getNbLines() - 2)
 		y++;
-	else if ((this->input == KEY_RIGHT || this->input == 'd') && x < game.getNbCols() - 2)
+	else if ((this->input == KEY_RIGHT || this->input == 'd') && x < 10)
 		x++;
 	else if ((this->input == KEY_LEFT || this->input == 'a') && x > 1)
 		x--;
 	else if (this->input == ' ')
 		return 1;
+	else if (this->input == 'n')
+		this->weapon = static_cast<Weapon>((this->weapon + 1) % WEAPON_COUNT);
 	return 0;
 };
+
+string	Player::getWeaponName()
+{
+	switch (this->weapon)
+	{
+		case (BASIC):
+			return ("Basic");
+		case (AUTO):
+			return ("Full Auto");
+		case (WEAPON_COUNT):
+			return ("NON");
+	}
+}
