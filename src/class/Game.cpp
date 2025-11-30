@@ -99,7 +99,8 @@ void	Game::launch() {
 	wrefresh(this->_screen);
 	mvwprintw(this->_screen, 1, 1, "GAME OVER");
 	mvwprintw(this->_screen, 2, 1, "Score : %d", this->_score);
-	mvwprintw(this->_screen, 3, 1, "Press 'q' to quit");
+	mvwprintw(this->_screen, 3, 1, "You survived %02ld: %02ld", this->_elapsed_time / 60, this->_elapsed_time % 60);
+	mvwprintw(this->_screen, 4, 1, "Press 'q' to quit");
 	for (int input = 0; input != 'q' ; input = wgetch(this->_screen)) {
 	}
 }
