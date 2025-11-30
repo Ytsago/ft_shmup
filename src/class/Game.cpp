@@ -144,6 +144,7 @@ void	Game::worldRender() {
 	box(this->_screen, ACS_VLINE, ACS_HLINE);
 	mvwprintw(this->_screen, 0, 5, " time : %02ld: %02ld - score : %u - HP : %d ",
 		   _elapsed_time / 60, _elapsed_time % 60, this->_score, this->player->getHP());
+	mvwprintw(this->_screen, 0, 0, "%s", this->player->getWeaponName().c_str());
 	renderBackground(this->_screen, this->_nCols, this->_nLine);
 	for (lit = this->_friends.begin(); lit != this->_friends.end(); lit++) {
 		curr = *lit;

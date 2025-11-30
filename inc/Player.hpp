@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:34:06 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 15:59:12 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/30 17:01:02 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,13 @@
 # define PLAYER_HPP
 
 #include "AEntity.hpp"
+
+enum Weapon
+{
+	BASIC,
+	AUTO,
+	WEAPON_COUNT
+};
 
 class Player: public AEntity {
 	public:
@@ -27,10 +34,12 @@ class Player: public AEntity {
 
 		int		handle_input(Game &game);
 		void	setIntput(int c);
+		string	getWeaponName();
 
 	private:
 		int		input;
 		long	last_shoot;
+		Weapon	weapon;
 };
 
 #endif
