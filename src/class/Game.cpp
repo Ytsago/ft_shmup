@@ -1,4 +1,5 @@
 #include "Game.hpp"
+#include <ncurses.h>
 #include <sys/time.h>
 #include <csignal>
 #include <cmath>
@@ -37,11 +38,23 @@ Game::Game() : _screen(NULL) {
 	player = new Player(10, 5, 1, "@");
 	this->_friends.push_back(player);
 }
-
+void Game::resizeWindow() {
+    endwin();
+    resizeterm(0,0);
+    clear();
+    refresh();
+    
+    if (this->_screen) {
+        delwin(this->_screen);
+    }
+    this->_screen = subwin(stdscr, this->_nLine, this->_nCols, (LINES - this->_nLine) / 2, (COLS - this->_nCols) / 2);
+    if (!this->_screen || nodelay(this->_screen, TRUE) == ERR || keypad(this->_screen, true) == ERR) {
+    }
+}
 void	Game::init() {
 	if (!initscr())
 		throw Game::InitFailedException();
-	this->_screen = newwin( _nLine, _nCols, 0, 0);
+	this->_screen = subwin(stdscr, _nLine, _nCols, (LINES - _nLine) / 2, (COLS - _nCols) / 2 );
 	if (!this->_screen)
 		throw Game::InitFailedException();
 	if (cbreak() == ERR
@@ -54,6 +67,13 @@ void	Game::init() {
 		throw Game::InitFailedException();
 	this->_score = 0;
 	this->_frame = 0;
+	start_color();
+	init_pair(1, COLOR_MAGENTA, COLOR_BLACK);
+	init_pair(2, COLOR_RED, COLOR_BLACK);
+	attron(COLOR_PAIR(2));
+	clear();
+	refresh();
+	attroff(COLOR_PAIR(2));
 }
 
 Game::~Game() {
@@ -79,6 +99,16 @@ void	Game::launch() {
 			usleep(1000000/60);
 			continue ;
 		}
+		if (g_sig == SIGWINCH) {
+			this->resizeWindow();
+			g_sig = -1;
+		}
+		if (LINES < this->_nLine + 2 || COLS < this->_nCols + 2) {
+			mvprintw(LINES / 2, COLS / 2 - 8, "%s", "Window too small");
+			refresh();
+			continue;
+		}
+
 		gettimeofday(&now, NULL);
 		this->_elapsed_time = now.tv_sec - start.tv_sec;
 		if (this->_frame % this->computeDif() == 0)
@@ -122,12 +152,10 @@ void	renderBackground(WINDOW* screen, int col, int row) {
 	static unsigned frame = 0;
 	static unsigned	magic = 808354341;
 
-	start_color();
-	init_pair(1, COLOR_MAGENTA, COLOR_BLACK);
 	wattron(screen, COLOR_PAIR(1));
 	frame++;
 	for (int i = 1; i < col - 1; i++) {
-		for (int j = 1; j < row; j++) {
+		for (int j = 1; j < row - 1; j++) {
 			mvwaddch(screen, j, i, PAT[((i + j * magic) + offset) % (PAT_SIZE)]);
 		}
 	}
@@ -145,6 +173,7 @@ void	Game::worldRender() {
 	mvwprintw(this->_screen, 0, 5, " time : %02ld: %02ld - score : %u - HP : %d ",
 		   _elapsed_time / 60, _elapsed_time % 60, this->_score, this->player->getHP());
 	renderBackground(this->_screen, this->_nCols, this->_nLine);
+	wattron(this->_screen, COLOR_PAIR(2));
 	for (lit = this->_friends.begin(); lit != this->_friends.end(); lit++) {
 		curr = *lit;
 		curr->render(this->_screen);
@@ -153,6 +182,7 @@ void	Game::worldRender() {
 		curr = *lit;
 		curr->render(this->_screen);
 	}
+	wattroff(this->_screen, COLOR_PAIR(2));
 	wrefresh(this->_screen);
 }
 

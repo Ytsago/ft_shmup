@@ -31,10 +31,12 @@ public:
 		int		getNbLines();
 		void	cleanDead();
 		void	genNewEnemy();
+
 		int						computeDif();
 		std::list<AEntity*>&	getFriends();
 		std::list<AEntity*>&	getFoes();
 		void					addToScore(int incr);
+		void	resizeWindow();
 		
 
 	private:
