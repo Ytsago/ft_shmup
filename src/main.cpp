@@ -21,11 +21,11 @@ int main() {
 	signal(SIGWINCH, signalHandler);
 	try {
 		game.init();
+		game.launch();
 	}
 	catch (std::exception &e) {
 		std::cout << e.what();
 		return 1;
 	}
-	game.launch();
 	return 0;
 }

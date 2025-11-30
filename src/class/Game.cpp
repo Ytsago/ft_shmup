@@ -7,6 +7,7 @@
 #include "OmniEnemy.hpp"
 #include <cstring>
 #include "FastEnemy.hpp"
+#include <stdexcept>
 
 extern sig_atomic_t g_sig;
 
@@ -48,8 +49,6 @@ void Game::resizeWindow() {
         delwin(this->_screen);
     }
     this->_screen = subwin(stdscr, this->_nLine, this->_nCols, (LINES - this->_nLine) / 2, (COLS - this->_nCols) / 2);
-    if (!this->_screen || nodelay(this->_screen, TRUE) == ERR || keypad(this->_screen, true) == ERR) {
-    }
 }
 void	Game::init() {
 	if (!initscr())
@@ -69,7 +68,9 @@ void	Game::init() {
 	this->_frame = 0;
 	start_color();
 	init_pair(1, COLOR_MAGENTA, COLOR_BLACK);
-	init_pair(2, COLOR_RED, COLOR_BLACK);
+	init_pair(2, COLOR_CYAN, COLOR_BLACK);
+	init_pair(3, COLOR_GREEN, COLOR_BLACK);
+	init_pair(4, COLOR_WHITE, COLOR_BLACK);
 	attron(COLOR_PAIR(2));
 	clear();
 	refresh();
@@ -79,7 +80,8 @@ void	Game::init() {
 Game::~Game() {
 	nocbreak();
 	echo();
-	delwin(this->_screen);
+	if (this->_screen)
+		delwin(this->_screen);
 	endwin();
 	std::list<AEntity*>::iterator lstIt;
 	for (lstIt = this->_foes.begin(); lstIt != this->_foes.end(); lstIt++) {
@@ -173,11 +175,13 @@ void	Game::worldRender() {
 	mvwprintw(this->_screen, 0, 5, " time : %02ld: %02ld - score : %u - HP : %d ",
 		   _elapsed_time / 60, _elapsed_time % 60, this->_score, this->player->getHP());
 	renderBackground(this->_screen, this->_nCols, this->_nLine);
-	wattron(this->_screen, COLOR_PAIR(2));
+	wattron(this->_screen, COLOR_PAIR(4));
 	for (lit = this->_friends.begin(); lit != this->_friends.end(); lit++) {
 		curr = *lit;
 		curr->render(this->_screen);
 	}
+	wattroff(this->_screen, COLOR_PAIR(4));
+	wattron(this->_screen, COLOR_PAIR(2));
 	for (lit = this->_foes.begin(); lit != this->_foes.end(); lit++) {
 		curr = *lit;
 		curr->render(this->_screen);
