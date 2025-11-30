@@ -6,6 +6,7 @@
 
 Player::Player(int x, int y, int nb_lives, string display) : Entity(x, y, nb_lives, display) {
 	this->input = 0;
+	this->id = PLAYER;	
 }
 
 void	Player::render(WINDOW *screen)

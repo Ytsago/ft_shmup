@@ -6,29 +6,35 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 10:23:28 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 08:32:57 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/30 09:38:41 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef ENTITY_H
 # define ENTITY_H
 
-class Game;
-
 #include <string>
 #include <ncurses.h>
 using namespace std;
+
+enum e_type {
+	NONE,
+	PLAYER,
+	BULLET,
+	ENEMY,
+};
 
 class Game;
 
 class Entity
 {
 protected:
-	int			x;
-	int			y;
-	string		display;
-	int			nb_lives;
-	unsigned	frame;
+	int				x;
+	int				y;
+	string			display;
+	int				nb_lives;
+	unsigned		frame;
+	e_type			id;
 
 public:
 	Entity(int x, int y, int nb_lives, string display);

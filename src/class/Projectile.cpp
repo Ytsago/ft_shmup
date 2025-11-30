@@ -6,7 +6,7 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 11:08:44 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/30 08:37:10 by relaforg         ###   ########.fr       */
+/*   Updated: 2025/11/30 09:40:13 by secros           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,10 @@
 #include "Projectile.hpp"
 #include "Game.hpp"
 
-Projectile::Projectile(int x, int y): Entity(x, y, "-") {};
+Projectile::Projectile(int x, int y): Entity(x, y, "-") {
+	this->id = BULLET;
+};
+
 BasicProjectile::BasicProjectile(int x, int y, Direction dir): Projectile(x, y)
 {
 	direction = dir;
