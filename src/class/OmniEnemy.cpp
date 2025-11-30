@@ -24,9 +24,9 @@ void	OmniEnemy::render(WINDOW *screen)
 void	OmniEnemy::shoot(Game &game)
 {
 	BasicBullet*	leftBullet = new BasicBullet(this->x - 1, this->y, LEFT);
-	BasicBullet*	rightBullet = new BasicBullet(this->x + 1, this->y, LEFT);
-	BasicBullet*	upBullet = new BasicBullet(this->x, this->y - 1, LEFT);
-	BasicBullet*	downBullet = new BasicBullet(this->x, this->y + 1, LEFT);
+	BasicBullet*	rightBullet = new BasicBullet(this->x + 1, this->y, RIGHT);
+	BasicBullet*	upBullet = new BasicBullet(this->x, this->y - 1, UP);
+	BasicBullet*	downBullet = new BasicBullet(this->x, this->y + 1, DOWN);
 
 	leftBullet->setShooter(ENEMY);
 	rightBullet->setShooter(ENEMY);
@@ -48,7 +48,7 @@ void	OmniEnemy::update(Game &game)
 {
 	if (frame % 20 == 0)
 		x--;
-	else if (rand() % 15 == 0)
+	if (frame % 60 == 0)
 		shoot(game);
 	frame++;
 }

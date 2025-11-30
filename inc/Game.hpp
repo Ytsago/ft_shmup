@@ -7,15 +7,15 @@
 #include <list>
 
 class Game {
-	public:
-		Game();										//Default constructor
-		Game(int nLines, int nCols, int startX, int startY);
-		~Game();										//Destructor
-		void	init();
-		WINDOW*	getWin() const;
+public:
+	Game();										//Default constructor
+	Game(int nLines, int nCols, int startX, int startY);
+	~Game();										//Destructor
+	void	init();
+	WINDOW*	getWin() const;
 	class InitFailedException : public std::exception {
-		public:
-			virtual const char* what() const throw();
+	public:
+		virtual const char* what() const throw();
 	};
 
 		void	launch();
@@ -30,6 +30,7 @@ class Game {
 		int		getNbCols();
 		int		getNbLines();
 		void	cleanDead();
+		void	genNewEnemy();
 		int						computeDif();
 		std::list<AEntity*>&	getFriends();
 		std::list<AEntity*>&	getFoes();

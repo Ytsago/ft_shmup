@@ -6,14 +6,14 @@
 /*   By: relaforg <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 11:03:09 by relaforg          #+#    #+#             */
-/*   Updated: 2025/11/29 15:34:08 by secros           ###   ########.fr       */
+/*   Updated: 2025/11/30 13:02:42 by relaforg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PROJECTILE_HPP
 # define PROJECTILE_HPP
 
-#include "entity.hpp"
+#include "AEntity.hpp"
 
 typedef enum
 {

@@ -38,7 +38,7 @@ void	BasicEnemy::update(Game &game)
 		return ;
 	if (frame % 20 == 0)
 		x--;
-	else if (rand() % 20 == 19)
+	if (frame % 60 == 0)
 		shoot(game);
 	frame++;
 }
