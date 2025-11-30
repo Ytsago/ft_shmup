@@ -12,20 +12,49 @@ BasicBullet::BasicBullet(int x, int y, Direction dir, string display) : ABullet(
 
 void	BasicBullet::update(Game& game)
 {
-	Direction direction = this->getDir();
 	(void) game;
 
 	frame++;
 	if (frame % 2 == 1)
 		return ;
-	if (direction == RIGHT)
-		this->x++;
-	else if (direction == LEFT)
-		this->x--;
-	else if (direction == UP)
-		this->y--;
-	else if (direction == DOWN)
-		this->y++;
+	switch (this->getDir()) {
+		case UP:
+			this->y--;
+			break;
+		case LEFT:
+			this->x--;
+			break;
+		case RIGHT:
+			this->x++;
+			break;
+		case DOWN:
+			this->y++;
+			break;
+		case LEFTUP:
+			if (frame % 3 == 0)
+				return ;
+			this->x--;
+			this->y--;
+			break;
+		case RIGHTUP:
+			if (frame % 3 == 0)
+				return ;
+			this->x++;
+			this->y--;
+			break;
+		case LEFTDOWN:
+			if (frame % 3 == 0)
+				return ;
+			this->x--;
+			this->y++;
+			break;
+		case RIGHTDOWN:
+			if (frame % 3 == 0)
+				return ;
+			this->x++;
+			this->y++;
+			break;
+	}
 }
 
 void	BasicBullet::collide(Game& game) {

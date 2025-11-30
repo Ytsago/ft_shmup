@@ -8,7 +8,11 @@ typedef enum
 	RIGHT,
 	LEFT,
 	UP,
-	DOWN
+	DOWN,
+	LEFTUP,
+	RIGHTUP,
+	LEFTDOWN,
+	RIGHTDOWN,
 } Direction;
 
 class ABullet : public AEntity {
