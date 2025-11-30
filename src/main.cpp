@@ -4,7 +4,7 @@
 #include <cstdlib>
 #include <csignal>
 
-#define NB_LINES 40
+#define NB_LINES 20
 #define NB_COLS 100
 #define START_X	5
 #define START_Y 10
