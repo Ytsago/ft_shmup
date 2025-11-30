@@ -3,7 +3,6 @@
 
 #include <string>
 #include <ncurses.h>
-#include <list>
 using namespace std;
 
 enum e_type {
