@@ -1,10 +1,9 @@
 #include "Game.hpp"
-#include <ncurses.h>
-#include "player.hpp"
-#include "Enemy.hpp"
 #include <sys/time.h>
 #include <csignal>
 #include <cmath>
+#include "BasicEnemy.hpp"
+#include "OmniEnemy.hpp"
 
 extern sig_atomic_t g_sig;
 
@@ -60,7 +59,7 @@ Game::~Game() {
 	echo();
 	delwin(this->_screen);
 	endwin();
-	std::list<Entity*>::iterator lstIt;
+	std::list<AEntity*>::iterator lstIt;
 	for (lstIt = this->_allEntities.begin(); lstIt != this->_allEntities.end(); lstIt++) {
 		delete *lstIt;
 	}
@@ -100,27 +99,27 @@ void	Game::launch() {
 	}
 }
 
-void	Game::newEntity(Entity* element) { 
+void	Game::newEntity(AEntity* element) { 
 	this->_allEntities.push_back(element); 
 }
 
 void	Game::worldRender() {
-	std::list<Entity*>::iterator	lit;
+	std::list<AEntity*>::iterator	lit;
 
 	werase(this->_screen);
 	box(this->_screen, ACS_VLINE, ACS_HLINE); // Faut il checker l'erreur
 	mvwprintw(this->_screen, 0, 5, " time : %02ld: %02ld - score : %u - HP : %d ",
 		   _elapsed_time / 60, _elapsed_time % 60, this->_score, this->player->getHP());
 	for (lit = this->_allEntities.begin(); lit != this->_allEntities.end(); lit++) {
-		Entity* curr = *lit;
+		AEntity* curr = *lit;
 		curr->render(this->_screen);
 	}
 	wrefresh(this->_screen);
 }
 
 void	Game::worldUpdate() {
-	Entity*	curr;
-	std::list<Entity*>::iterator	lit;
+	AEntity*	curr;
+	std::list<AEntity*>::iterator	lit;
 
 	for (lit = this->_allEntities.begin(); lit != this->_allEntities.end(); lit++) {
 		curr = *lit;
@@ -154,7 +153,7 @@ int		Game::getNbLines()
 
 void	Game::cleanDead()
 {
-	this->_allEntities.remove_if([](Entity *e){
+	this->_allEntities.remove_if([](AEntity *e){
 		if (e->getHP() <= 0)
 		{
 			delete e;
@@ -164,7 +163,7 @@ void	Game::cleanDead()
 	});
 }
 
-std::list<Entity*>	Game::getEntities()
+std::list<AEntity*>	Game::getEntities()
 {
 	return (this->_allEntities);
 }
